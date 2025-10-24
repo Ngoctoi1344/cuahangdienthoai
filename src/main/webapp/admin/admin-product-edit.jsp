@@ -214,7 +214,7 @@
                             <div class="form-section-right">
                                 <div class="form-section">
                                     <h2 class="section-title">Hình ảnh sản phẩm</h2>
-                                    <div class="upload-group">
+                                    <div class="upload-group highlight-upload">
                                         <label class="upload-label">Hình ảnh sản phẩm</label>
                                         <c:if test="${not empty product.hinhAnh}">
                                             <div class="current-image">
@@ -222,15 +222,15 @@
                                                 <img src="${pageContext.request.contextPath}/Uploads/${product.hinhAnh}" alt="Current Image" class="current-image-preview" />
                                             </div>
                                         </c:if>
-                                        <label class="upload-button">
-                                            Tải ảnh lên
+                                        <label class="upload-button highlight-upload-btn">
+                                            <span style="color:#fff;font-weight:bold;"><i style="color:#2196F3;" class="fa fa-upload"></i> Tải ảnh lên</span>
                                             <input type="file" name="hinhAnhFile" accept="image/*" style="display: none;" />
                                         </label>
                                     </div>
-                                    <div class="upload-group">
+                                    <div class="upload-group highlight-upload">
                                         <label class="upload-label">Hình ảnh đại diện</label>
-                                        <label class="upload-button">
-                                            Tải ảnh lên
+                                        <label class="upload-button highlight-upload-btn">
+                                            <span style="color:#fff;font-weight:bold;"><i style="color:#2196F3;" class="fa fa-upload"></i> Tải ảnh lên</span>
                                             <input type="file" name="hinhAnhDaiDien" accept="image/*" style="display: none;" />
                                         </label>
                                     </div>
@@ -284,5 +284,28 @@
             });
         });
     </script>
+    <style>
+        .highlight-upload {
+            border: 2px solid #2196F3;
+            background: #E3F2FD;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        .highlight-upload-btn {
+            background: #2196F3;
+            color: #fff !important;
+            border-radius: 6px;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 2px 8px rgba(33,150,243,0.15);
+        }
+        .highlight-upload-btn:hover {
+            background: #1976D2;
+        }
+    </style>
 </body>
 </html>

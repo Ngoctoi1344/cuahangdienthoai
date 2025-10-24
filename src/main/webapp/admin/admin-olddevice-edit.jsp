@@ -32,7 +32,7 @@
 
     <div class="main-content">
         <div class="breadcrumb">
-                Trang chủ / Thu máy cũ / Chỉnh sửa	</div>>
+                Trang chủ / Thu máy cũ / Chỉnh sửa	</div>
         <div class="admin-container">
             <%
             OldDevice item = (OldDevice) request.getAttribute("item");
@@ -44,7 +44,7 @@
             } else {
             %>
             <h1>Chỉnh sửa máy cũ</h1>
-            <form action="AdminOldDeviceServlet" method="post">
+            <form action="AdminOldDeviceServlet" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="action" value="update" />
                 <input type="hidden" name="maTMC" value="<%= item.getMaTMC() %>" />
 
@@ -73,8 +73,34 @@
                     <option value="Huy" <%= item.getTrangThai().equals("Huy") ? "selected" : "" %>>Hủy</option>
                 </select>
 
-                <label>Địa chỉ nhận:</label>
-                <input type="text" name="diaChiNhan" value="<%= item.getDiaChiNhan() != null ? item.getDiaChiNhan() : "" %>" />
+                <!-- Input file để chọn ảnh -->
+                <label>Hình ảnh:</label>
+                <input type="file" name="hinhAnhFile" accept="image/*" />
+                <small>Chọn ảnh mới từ máy tính của bạn (nếu muốn thay đổi)</small>
+
+                <!-- Hidden field để lưu tên file -->
+                <input type="hidden" name="hinhAnh" id="hinhAnh" value="<%= item.getHinhAnh() != null ? item.getHinhAnh() : "" %>" />
+                
+                <%-- Hiển thị hình ảnh hiện tại --%>
+                <% if (item.getHinhAnh() != null && !item.getHinhAnh().isEmpty()) { %>
+                    <div style="margin-top: 10px;">
+                        <p>Ảnh hiện tại:</p>
+                        <img src="${pageContext.request.contextPath}/image/<%= item.getHinhAnh() %>" 
+                             alt="<%= item.getTenMay() %>" 
+                             style="max-width: 100px; max-height: 100px; border: 1px solid #ddd;">
+                        <br>
+                        <small>Tên file: <%= item.getHinhAnh() %></small>
+                    </div>
+                <% } %>
+
+                <label>Mô tả chi tiết:</label>
+                <textarea name="moTaChiTiet" rows="4"><%= item.getMoTaChiTiet() != null ? item.getMoTaChiTiet() : "" %></textarea>
+
+                <label>Sản phẩm liên quan:</label>
+                <input type="text" name="sanPhamLienQuan" value="<%= item.getSanPhamLienQuan() != null ? item.getSanPhamLienQuan() : "" %>" />
+
+                <label>Địa chỉ:</label>
+                <input type="text" name="diaChi" value="<%= item.getDiaChi() != null ? item.getDiaChi() : "" %>" />
 
                 <div class="btn-group">
                     <button type="submit" class="btn">Cập nhật</button>
@@ -87,5 +113,32 @@
         </div>
     </div>
 </div>
+
+<script>
+// Lấy tên file khi người dùng chọn file
+document.querySelector('input[name="hinhAnhFile"]').addEventListener('change', function(e) {
+    if (this.files && this.files[0]) {
+        var fileName = this.files[0].name;
+        document.getElementById('hinhAnh').value = fileName;
+        
+        // Hiển thị preview ảnh mới
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            // Xóa preview cũ nếu có
+            var oldPreview = document.getElementById('newImagePreview');
+            if (oldPreview) {
+                oldPreview.remove();
+            }
+            
+            // Tạo preview mới
+            var preview = document.createElement('div');
+            preview.id = 'newImagePreview';
+            preview.innerHTML = '<p>Ảnh mới:</p><img src="' + e.target.result + '" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd;">';
+            document.querySelector('input[name="hinhAnhFile"]').parentNode.appendChild(preview);
+        }
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+</script>
 </body>
 </html>

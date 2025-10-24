@@ -5,7 +5,7 @@
     <title>Thêm máy cũ</title>
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-base.css">
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-components.css">
-	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-pages.css">
+	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-customer.css">
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-responsive.css">
 </head>
 <body>
@@ -31,10 +31,10 @@
 
     <div class="main-content">
         <div class="breadcrumb">
-            Trang chủ / Thu máy cũ / Thêm máy cũ</div>>
+            Trang chủ / Thu máy cũ / Thêm máy cũ</div>
         <div class="admin-container">
             <h1>Thêm máy cũ</h1>
-            <form action="AdminOldDeviceServlet" method="post">
+            <form action="AdminOldDeviceServlet" method="post" enctype="multipart/form-data">
                 <input type="hidden" name="action" value="create" />
 
                 <label>Mã người dùng:</label>
@@ -64,8 +64,22 @@
                     </select>
                 </div>
 
-                <label>Địa chỉ nhận:</label>
-                <input type="text" name="diaChiNhan" />
+                <!-- Input file để chọn ảnh -->
+                <label>Hình ảnh:</label>
+                <input type="file" name="hinhAnhFile" accept="image/*" />
+                <small>Chọn ảnh từ máy tính của bạn</small>
+
+                <!-- Hidden field để lưu tên file (sẽ được set bằng JavaScript) -->
+                <input type="hidden" name="hinhAnh" id="hinhAnh" />
+
+                <label>Mô tả chi tiết:</label>
+                <textarea name="moTaChiTiet" rows="4"></textarea>
+
+                <label>Sản phẩm liên quan:</label>
+                <input type="text" name="sanPhamLienQuan" />
+
+                <label>Địa chỉ:</label>
+                <input type="text" name="diaChi" />
 
                 <div class="btn-group">
                     <button type="submit" class="btn">Lưu</button>
@@ -75,5 +89,32 @@
         </div>
     </div>
 </div>
+
+<script>
+// Lấy tên file khi người dùng chọn file
+document.querySelector('input[name="hinhAnhFile"]').addEventListener('change', function(e) {
+    if (this.files && this.files[0]) {
+        var fileName = this.files[0].name;
+        document.getElementById('hinhAnh').value = fileName;
+        
+        // Hiển thị preview ảnh
+        var reader = new FileReader();
+        reader.onload = function(e) {
+            // Xóa preview cũ nếu có
+            var oldPreview = document.getElementById('imagePreview');
+            if (oldPreview) {
+                oldPreview.remove();
+            }
+            
+            // Tạo preview mới
+            var preview = document.createElement('div');
+            preview.id = 'imagePreview';
+            preview.innerHTML = '<p>Preview:</p><img src="' + e.target.result + '" style="max-width: 200px; max-height: 200px; border: 1px solid #ddd;">';
+            document.querySelector('input[name="hinhAnhFile"]').parentNode.appendChild(preview);
+        }
+        reader.readAsDataURL(this.files[0]);
+    }
+});
+</script>
 </body>
 </html>

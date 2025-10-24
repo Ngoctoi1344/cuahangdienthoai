@@ -1,5 +1,6 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@ page import="model.admin.RepairSchedule" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -43,6 +44,12 @@
             <a href="AdminRepairScheduleServlet" class="btn">Quay lại</a>
             <%
             } else {
+                // Format ngày hoàn tất cho input datetime-local
+                String ngayHoanTatValue = "";
+                if (item.getNgayHoanTat() != null) {
+                    SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm");
+                    ngayHoanTatValue = sdf.format(item.getNgayHoanTat());
+                }
             %>
             <h1>Chỉnh sửa lịch sửa chữa</h1>
             <form action="AdminRepairScheduleServlet" method="post">
@@ -56,19 +63,24 @@
                 <input type="text" name="tenThietBi" value="<%= item.getTenThietBi() %>" required />
 
                 <label>Mô tả lỗi:</label>
-                <input type="text" name="moTaLoi" value="<%= item.getMoTaLoi() %>" />
+                <input type="text" name="moTaLoi" value="<%= item.getMoTaLoi() != null ? item.getMoTaLoi() : "" %>" />
 
                 <label>Chi phí dự kiến:</label>
-                <input type="text" name="chiPhiDuKien" value="<%= item.getChiPhiDuKien() %>" />
+                <input type="text" name="chiPhiDuKien" value="<%= item.getChiPhiDuKien() != null ? item.getChiPhiDuKien() : "" %>" />
 
                 <label>Chi phí thực tế:</label>
-                <input type="text" name="chiPhiThucTe" value="<%= item.getChiPhiThucTe() %>" />
+                <input type="text" name="chiPhiThucTe" value="<%= item.getChiPhiThucTe() != null ? item.getChiPhiThucTe() : "" %>" />
 
                 <label>Trạng thái:</label>
-                <input type="text" name="trangThai" value="<%= item.getTrangThai() %>" />
+                <select name="trangThai" required>
+                    <option value="TiepNhan" <%= "TiepNhan".equals(item.getTrangThai()) ? "selected" : "" %>>Tiếp nhận</option>
+                    <option value="DangSua" <%= "DangSua".equals(item.getTrangThai()) ? "selected" : "" %>>Đang sửa</option>
+                    <option value="HoanTat" <%= "HoanTat".equals(item.getTrangThai()) ? "selected" : "" %>>Hoàn tất</option>
+                    <option value="Huy" <%= "Huy".equals(item.getTrangThai()) ? "selected" : "" %>>Hủy</option>
+                </select>
 
-                <label>Ngày hoàn tất (YYYY-MM-DD HH:MM:SS):</label>
-                <input type="text" name="ngayHoanTat" value="<%= item.getNgayHoanTat() %>" />
+                <label>Ngày hoàn tất:</label>
+                <input type="datetime-local" name="ngayHoanTat" value="<%= ngayHoanTatValue %>" />
 
                 <div class="btn-group">
                     <button type="submit" class="btn">Cập nhật</button>

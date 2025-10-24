@@ -57,7 +57,13 @@
                     <th>Giá đề xuất</th>
                     <th>Giá thỏa thuận</th>
                     <th>Trạng thái</th>
-                    <th>Địa chỉ nhận</th>
+                    <!-- Các cột mới -->
+                    <th>Hình ảnh</th>
+                    <th>Ngày tạo</th>
+                    <th>Ngày cập nhật</th>
+                    <th>Mô tả chi tiết</th>
+                    <th>Sản phẩm liên quan</th>
+                    <th>Địa chỉ</th>
                     <th>Hành động</th>
                 </tr>
                 </thead>
@@ -72,7 +78,22 @@
                         <td>${item.giaDeXuat}</td>
                         <td>${item.giaThoaThuan}</td>
                         <td>${item.trangThai}</td>
-                        <td>${item.diaChiNhan}</td>
+                        <!-- Cột hình ảnh -->
+                        <td>
+                            <c:if test="${not empty item.hinhAnh}">
+                                <img src="${pageContext.request.contextPath}/image/${item.hinhAnh}" 
+                                     alt="${item.tenMay}" 
+                                     style="width: 50px; height: 50px; object-fit: cover;">
+                            </c:if>
+                            <c:if test="${empty item.hinhAnh}">
+                                <span>Không có ảnh</span>
+                            </c:if>
+                        </td>
+                        <td>${item.ngayTao}</td>
+                        <td>${item.ngayCapNhat}</td>
+                        <td>${item.moTaChiTiet}</td>
+                        <td>${item.sanPhamLienQuan}</td>
+                        <td>${item.diaChi}</td>
                         <td>
                             <a href="AdminOldDeviceServlet?action=edit&id=${item.maTMC}" class="btn">Sửa</a>
                             <a href="AdminOldDeviceServlet?action=delete&id=${item.maTMC}" onclick="return confirm('Xóa máy này?')" class="btn btn-danger">Xóa</a>
