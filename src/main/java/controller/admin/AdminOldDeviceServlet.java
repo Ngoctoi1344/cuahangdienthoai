@@ -91,8 +91,6 @@ public class AdminOldDeviceServlet extends HttpServlet {
             o.setGiaThoaThuan(new BigDecimal(req.getParameter("giaThoaThuan")));
         } catch (Exception e) { o.setGiaThoaThuan(null); }
         o.setTrangThai(req.getParameter("trangThai"));
-        // Các trường mới
-        // Hình ảnh sẽ được xử lý riêng trong handleFileUpload
         o.setMoTaChiTiet(req.getParameter("moTaChiTiet"));
         o.setSanPhamLienQuan(req.getParameter("sanPhamLienQuan"));
         o.setDiaChi(req.getParameter("diaChi"));

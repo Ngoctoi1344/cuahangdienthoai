@@ -27,7 +27,6 @@ import service.admin.BrandService;
 public class AdminProductServlet extends HttpServlet {
     private ProductService productService = new ProductService();
     private BrandService brandService = new BrandService();
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

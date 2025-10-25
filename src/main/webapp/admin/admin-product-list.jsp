@@ -10,8 +10,6 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-base.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-components.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-responsive.css">
-    
-    <!-- CSS Riêng cho Product Page -->
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-product.css">
 </head>
 <body class="product-page">

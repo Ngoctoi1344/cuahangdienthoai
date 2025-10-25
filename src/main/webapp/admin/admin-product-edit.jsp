@@ -46,9 +46,6 @@
                     <span>Trang chủ / Sửa sản phẩm</span>
                 </div>
             <div class="admin-container">
-                <!-- Breadcrumb -->
-
-
                 <!-- Page Header -->
                 <div class="page-header">
                     <h1 class="page-title">Sửa sản phẩm</h1>

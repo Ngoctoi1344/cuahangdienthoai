@@ -13,7 +13,6 @@ import service.admin.CategoryService;
 @WebServlet(name = "AdminCategoryServlet", urlPatterns = "/admin/category/*")
 public class AdminCategoryServlet extends HttpServlet {
     private CategoryService categoryService = new CategoryService();
-
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {

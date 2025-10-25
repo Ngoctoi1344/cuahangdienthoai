@@ -153,7 +153,6 @@
                         </c:forEach>
                     </tbody>
                 </table>
-
                 <!-- Pagination -->
                 <div class="pagination">
                     <a href="#" class="page-link">Trang đầu</a>

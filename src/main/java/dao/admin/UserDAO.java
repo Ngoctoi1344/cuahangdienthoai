@@ -8,6 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import util.DatabaseConnection;
 
+
 public class UserDAO {
     private static final String CHECK_USER_EXISTS = "SELECT MaND FROM NguoiDung WHERE MaND = ?";
     private static final String GET_ALL_USERS = "SELECT MaND, HoTen, Email, SoDT, DiaChi, NgayTao FROM nguoidung ORDER BY HoTen ASC";

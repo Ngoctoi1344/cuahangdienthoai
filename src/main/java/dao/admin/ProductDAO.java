@@ -2,7 +2,6 @@ package dao.admin;
 
 import model.admin.Product;
 import util.DatabaseConnection;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

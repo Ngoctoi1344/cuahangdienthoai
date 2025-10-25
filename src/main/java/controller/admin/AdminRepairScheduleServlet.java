@@ -252,7 +252,6 @@ public class AdminRepairScheduleServlet extends HttpServlet {
         } catch (Exception e) {
             r.setChiPhiDuKien(null);
         }
-        
         try {
             String chiPhiThucTe = req.getParameter("chiPhiThucTe");
             if (chiPhiThucTe != null && !chiPhiThucTe.trim().isEmpty()) {

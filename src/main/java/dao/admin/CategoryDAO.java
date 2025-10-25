@@ -1,7 +1,6 @@
 package dao.admin;
 import model.admin.Category;
 import util.DatabaseConnection;
-
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;

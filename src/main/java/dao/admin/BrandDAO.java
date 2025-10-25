@@ -13,7 +13,7 @@ public class BrandDAO {
     protected Connection getConnection() throws SQLException {
         return DatabaseConnection.getConnection();
     }
-
+    
     public List<Brand> selectAllBrands() throws SQLException {
         List<Brand> list = new ArrayList<>();
         try (Connection conn = getConnection();

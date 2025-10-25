@@ -5,9 +5,6 @@ public class OrderDetail {
     private int maSP;
     private int soLuong;
     private double gia;
-    private String tenSanPham;
-
-    public OrderDetail() {}
 
     // Field mới cho tên sản phẩm
     private String tenSanPham;
@@ -28,11 +25,8 @@ public class OrderDetail {
     public void setSoLuong(int soLuong) { this.soLuong = soLuong; }
     public double getGia() { return gia; }
     public void setGia(double gia) { this.gia = gia; }
-<<<<<<< HEAD
-=======
 
     // Getter/Setter mới
->>>>>>> branch 'master' of https://github.com/huukhoi205/du_an_web.git
     public String getTenSanPham() { return tenSanPham; }
     public void setTenSanPham(String tenSanPham) { this.tenSanPham = tenSanPham; }
 }

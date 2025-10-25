@@ -335,7 +335,6 @@ public class AdminOrderServlet extends HttpServlet {
 
             int maDH = Integer.parseInt(maDHParam);
             boolean success = orderService.updateOrderStatus(maDH, "Huy");
-            
             if (success) {
                 response.sendRedirect(request.getContextPath() + "/admin/order/list?success=cancelled");
             } else {
