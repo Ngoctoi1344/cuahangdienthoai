@@ -8,6 +8,8 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-components.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-product.css">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-responsive.css">
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-menu.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
 </head>
 <body>
@@ -20,7 +22,19 @@
             </div>
         </div>
         <div class="admin-info">
-            Admin
+            <!-- Admin Menu -->
+            <div class="admin-menu">
+                <button class="admin-btn" onclick="toggleAdminDropdown()">
+                    <i class="far fa-user"></i>
+                    <span>Admin</span>
+                    <i class="fas fa-chevron-down"></i>
+                </button>
+                <div class="admin-dropdown" id="adminDropdown">
+                    <a href="${pageContext.request.contextPath}/admin/logout" class="logout-link">
+                        <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 
@@ -212,24 +226,31 @@
                             <h2 class="section-title">Hình ảnh sản phẩm</h2>
                             <div class="upload-group highlight-upload">
                                 <label class="upload-label">Hình ảnh sản phẩm</label>
-                                <label class="upload-button highlight-upload-btn">
+                                <label class="upload-button highlight-upload-btn" id="uploadBtn">
                                     <span style="color:#fff;font-weight:bold;"><i style="color:#2196F3;" class="fa fa-upload"></i> Tải ảnh lên</span>
-                                    <input type="file" name="hinhAnhFile" multiple style="display: none;" />
+                                    <input type="file" name="hinhAnhFile" accept="image/*" style="display: none;" id="fileInput" />
                                 </label>
-                            </div>
-                            <div class="upload-group highlight-upload">
-                                <label class="upload-label">Hình ảnh đại diện</label>
-                                <label class="upload-button highlight-upload-btn">
-                                    <span style="color:#fff;font-weight:bold;"><i style="color:#2196F3;" class="fa fa-upload"></i> Tải ảnh lên</span>
-                                    <input type="file" name="hinhAnhDaiDien" style="display: none;" />
-                                </label>
+                                <div class="upload-hint">
+                                    <small>Chấp nhận: JPG, PNG, GIF, WEBP (tối đa 10MB)</small>
+                                </div>
+                                <div id="imagePreview" class="image-preview" style="display: none;">
+                                    <img id="previewImg" src="" alt="Preview" style="max-width: 200px; max-height: 200px; margin-top: 10px; border-radius: 8px;" />
+                                    <div id="fileName" style="margin-top: 5px; font-size: 12px; color: #666;"></div>
+                                </div>
                             </div>
                         </div>
                     </div>
 
                     <!-- Submit Button -->
                     <div class="form-actions">
-                        <button type="submit" class="submit-button">Tạo</button>
+                        <button type="submit" class="submit-button modern-submit-btn">
+                            <i class="fas fa-plus-circle"></i>
+                            <span>Tạo sản phẩm</span>
+                        </button>
+                        <a href="${pageContext.request.contextPath}/admin/product/list" class="cancel-button">
+                            <i class="fas fa-times"></i>
+                            <span>Hủy bỏ</span>
+                        </a>
                     </div>
                 </form>
             </div>
@@ -248,26 +269,54 @@
                 });
             }
             
-            // File upload button text update
-            const fileInputs = document.querySelectorAll('input[type="file"]');
-            fileInputs.forEach(input => {
-                const button = input.parentElement;
-                const originalText = button.textContent;
-                
-                input.addEventListener('change', function() {
+            // File upload with preview
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            const fileName = document.getElementById('fileName');
+            
+            if (fileInput && uploadBtn) {
+                fileInput.addEventListener('change', function() {
                     if (this.files.length > 0) {
-                        if (this.multiple) {
-                            button.textContent = this.files.length + ' files selected';
-                        } else {
-                            button.textContent = this.files[0].name;
+                        const file = this.files[0];
+                        const originalText = uploadBtn.querySelector('span').textContent;
+                        
+                        // Validate file type
+                        const validTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp'];
+                        if (!validTypes.includes(file.type)) {
+                            alert('Chỉ chấp nhận file ảnh (JPG, PNG, GIF, WEBP)');
+                            this.value = '';
+                            return;
                         }
+                        
+                        // Validate file size (10MB)
+                        if (file.size > 10 * 1024 * 1024) {
+                            alert('File quá lớn. Kích thước tối đa là 10MB');
+                            this.value = '';
+                            return;
+                        }
+                        
+                        // Show preview
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            previewImg.src = e.target.result;
+                            fileName.textContent = file.name;
+                            imagePreview.style.display = 'block';
+                            uploadBtn.querySelector('span').textContent = 'Thay đổi ảnh';
+                        };
+                        reader.readAsDataURL(file);
                     } else {
-                        button.textContent = originalText;
+                        imagePreview.style.display = 'none';
+                        uploadBtn.querySelector('span').textContent = '<i style="color:#2196F3;" class="fa fa-upload"></i> Tải ảnh lên';
                     }
                 });
-            });
+            }
         });
     </script>
+    
+    <!-- Admin Menu JavaScript -->
+    <script src="${pageContext.request.contextPath}/resources/jsadmin/admin-menu.js"></script>
     <style>
         .highlight-upload {
             border: 2px solid #2196F3;
@@ -289,6 +338,82 @@
         }
         .highlight-upload-btn:hover {
             background: #1976D2;
+        }
+        
+        /* Modern Button Styles */
+        .form-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 32px;
+            padding: 24px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .modern-submit-btn {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+            min-width: 160px;
+            justify-content: center;
+        }
+        
+        .modern-submit-btn:hover {
+            background: linear-gradient(135deg, #218838, #1ea085);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+        }
+        
+        .modern-submit-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(40, 167, 69, 0.3);
+        }
+        
+        .cancel-button {
+            background: linear-gradient(135deg, #6c757d, #5a6268);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+            min-width: 160px;
+            justify-content: center;
+        }
+        
+        .cancel-button:hover {
+            background: linear-gradient(135deg, #5a6268, #495057);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+            color: white;
+            text-decoration: none;
+        }
+        
+        .cancel-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(108, 117, 125, 0.3);
+        }
+        
+        .modern-submit-btn i,
+        .cancel-button i {
+            font-size: 18px;
         }
     </style>
 </body>

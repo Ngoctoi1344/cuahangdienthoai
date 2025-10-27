@@ -25,47 +25,76 @@
     <style>
         .success-container {
             max-width: 800px;
-            margin: 50px auto;
-            padding: 40px;
+            margin: 20px auto;
+            padding: 20px;
             background: #fff;
             border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             text-align: center;
         }
         
         .success-icon {
-            font-size: 80px;
-            color: #007bff;
-            margin-bottom: 20px;
+            font-size: 60px;
+            color: #28a745;
+            margin-bottom: 15px;
+            animation: bounce 1s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
         }
         
         .success-title {
-            font-size: 28px;
+            font-size: 22px;
             color: #333;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
             font-weight: bold;
         }
         
         .success-message {
-            font-size: 16px;
+            font-size: 14px;
             color: #666;
-            margin-bottom: 30px;
-            line-height: 1.6;
+            margin-bottom: 20px;
+            line-height: 1.4;
         }
         
         .repair-info {
             background: #f8f9fa;
             border-radius: 8px;
-            padding: 30px;
-            margin: 30px 0;
+            padding: 20px;
+            margin: 20px 0;
             text-align: left;
+            border: 1px solid #e9ecef;
+        }
+        
+        .repair-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .exchange-info {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border: 1px solid #e9ecef;
+        }
+        
+        .exchange-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
         
         .info-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
+            padding: 8px 0;
             border-bottom: 1px solid #eee;
         }
         
@@ -76,13 +105,15 @@
         .info-label {
             font-weight: 600;
             color: #333;
-            min-width: 200px;
+            min-width: 120px;
+            font-size: 14px;
         }
         
         .info-value {
             color: #666;
             text-align: right;
             flex: 1;
+            font-size: 14px;
         }
         
         .status-badge {
@@ -120,12 +151,25 @@
         }
         
         .total-item {
-            background: #e3f2fd;
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
             margin: 15px -15px -15px -15px;
             padding: 15px;
             border-radius: 0 0 8px 8px;
             font-weight: bold;
             color: #1976d2;
+            border: 2px solid #2196f3;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.3);
+        }
+        
+        .price-highlight {
+            background: linear-gradient(135deg, #fff3e0, #ffe0b2);
+            border: 2px solid #ff9800;
+            color: #e65100;
+            font-weight: bold;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(255, 152, 0, 0.3);
         }
         
         .action-buttons {
@@ -144,24 +188,30 @@
             font-weight: 600;
             transition: all 0.3s ease;
             cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
         }
         
         .btn-primary {
-            background: #007bff;
+            background: linear-gradient(135deg, #007bff, #0056b3);
             color: white;
         }
         
         .btn-primary:hover {
-            background: #0056b3;
+            background: linear-gradient(135deg, #0056b3, #004085);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 123, 255, 0.3);
         }
         
         .btn-secondary {
-            background: #6c757d;
+            background: linear-gradient(135deg, #6c757d, #545b62);
             color: white;
         }
         
         .btn-secondary:hover {
-            background: #545b62;
+            background: linear-gradient(135deg, #545b62, #3d4449);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.3);
         }
         
         .progress-steps {
@@ -169,12 +219,14 @@
             justify-content: center;
             margin: 30px 0;
             gap: 20px;
+            flex-wrap: wrap;
         }
         
         .step {
             display: flex;
             align-items: center;
             font-weight: 600;
+            font-size: 16px;
         }
         
         .step.completed {
@@ -225,17 +277,25 @@
         
         @media (max-width: 768px) {
             .success-container {
-                margin: 20px;
-                padding: 20px;
+                margin: 10px;
+                padding: 15px;
             }
             
-            .progress-steps {
-                flex-direction: column;
+            .success-icon {
+                font-size: 50px;
+            }
+            
+            .success-title {
+                font-size: 18px;
+            }
+            
+            .success-message {
+                font-size: 12px;
+            }
+            
+            .exchange-info-grid {
+                grid-template-columns: 1fr;
                 gap: 10px;
-            }
-            
-            .action-buttons {
-                flex-direction: column;
             }
             
             .info-item {
@@ -244,12 +304,27 @@
                 gap: 5px;
             }
             
-            .info-label {
-                min-width: auto;
+            .info-value {
+                text-align: left;
             }
             
             .info-value {
                 text-align: left;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .progress-steps {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+                font-size: 14px;
             }
         }
     </style>
@@ -293,7 +368,7 @@
                             </button>
                             <div class="user-dropdown" id="userDropdown">
                                 <a href="${pageContext.request.contextPath}/profile"><i class="far fa-user"></i> Trang cá nhân</a>
-                                <a href="${pageContext.request.contextPath}/views/order-success.jsp"><i class="fas fa-box"></i> Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/orders"><i class="fas fa-box"></i> Đơn hàng</a>
                                 <a href="${pageContext.request.contextPath}/user-services"><i class="fas fa-tools"></i> Thu mua - Sửa chữa</a>
                                 <% if ("Admin".equals(userProfile.getVaiTro())) { %>
                                 <a href="${pageContext.request.contextPath}/admin/index.jsp"><i class="fas fa-cog"></i> Quản trị</a>
@@ -392,110 +467,148 @@
                             <div class="step-icon">
                                 <i class="fas fa-check"></i>
                             </div>
-                            <span>Đặt lịch</span>
+                            <span>Đăng ký</span>
                         </div>
                         <div class="step <%= "DangDinhGia".equals(exchangeRequest.getTrangThai()) || "HoanTat".equals(exchangeRequest.getTrangThai()) ? "completed" : "pending" %>">
                             <div class="step-icon">
-                                <i class="fas fa-hourglass-half"></i>
+                                <i class="fas fa-clock"></i>
                             </div>
                             <span>Chờ duyệt</span>
                         </div>
                         <div class="step <%= "DangDinhGia".equals(exchangeRequest.getTrangThai()) || "HoanTat".equals(exchangeRequest.getTrangThai()) ? "completed" : "pending" %>">
                             <div class="step-icon">
-                                <i class="fas fa-calculator"></i>
+                                <i class="fas fa-search"></i>
                             </div>
-                            <span>Đang định giá</span>
+                            <span>Định giá</span>
                         </div>
                         <div class="step <%= "HoanTat".equals(exchangeRequest.getTrangThai()) ? "completed" : "pending" %>">
                             <div class="step-icon">
-                                <i class="fas fa-flag-checkered"></i>
+                                <i class="fas fa-handshake"></i>
                             </div>
                             <span>Hoàn thành</span>
                         </div>
                     </div>
                     
                     <!-- Exchange Information -->
-                    <div class="repair-info">
-                        <h3 style="margin-bottom: 20px; color: #333; text-align: center;">Thông tin đặt lịch thu mua</h3>
+                    <div class="exchange-info">
+                        <h3 style="margin-bottom: 15px; color: #333; text-align: center; font-size: 18px;">Thông tin đăng ký thu mua</h3>
                         
-                        <div class="info-item">
-                            <span class="info-label">Mã thu mua:</span>
-                            <span class="info-value">#<%= exchangeRequest.getMaTMC() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Tên máy cần thu mua:</span>
-                            <span class="info-value"><%= exchangeRequest.getTenMay() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Hãng sản xuất:</span>
-                            <span class="info-value"><%= exchangeRequest.getHangSX() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Tình trạng:</span>
-                            <span class="info-value"><%= exchangeRequest.getTinhTrang() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Khu vực:</span>
-                            <span class="info-value"><%= exchangeRequest.getDiaChi() != null ? exchangeRequest.getDiaChi() : "Chưa xác định" %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Sản phẩm nâng cấp:</span>
-                            <span class="info-value">
-                                <%= exchangeRequest.getSanPhamLienQuan() != null && !exchangeRequest.getSanPhamLienQuan().trim().isEmpty() ? 
-                                    exchangeRequest.getSanPhamLienQuan() : "Không có" %>
-                            </span>
-                        </div>
-                        
-                        <% if (exchangeRequest.getMoTaChiTiet() != null && !exchangeRequest.getMoTaChiTiet().trim().isEmpty()) { %>
-                        <div class="info-item">
-                            <span class="info-label">Mô tả chi tiết:</span>
-                            <span class="info-value" style="text-align: left; white-space: pre-wrap;">
-                                <%= exchangeRequest.getMoTaChiTiet() %>
-                            </span>
-                        </div>
-                        <% } %>
-                        
-                        <div class="info-item total-item">
-                            <span class="info-label">Giá đề xuất:</span>
-                            <span class="info-value">
-                                <% if (exchangeRequest.getGiaDeXuat() > 0) { %>
-                                    <%= String.format("%,.0f", exchangeRequest.getGiaDeXuat()) %>₫
-                                <% } else { %>
-                                    Chưa định giá
-                                <% } %>
-                            </span>
-                        </div>
-                        
-                        <% if (exchangeRequest.getGiaThoaThuan() != null && exchangeRequest.getGiaThoaThuan() > 0) { %>
-                        <div class="info-item total-item">
-                            <span class="info-label">Giá thỏa thuận:</span>
-                            <span class="info-value">
-                                <%= String.format("%,.0f", exchangeRequest.getGiaThoaThuan()) %>₫
-                            </span>
-                        </div>
-                        <% } %>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Ngày tạo:</span>
-                            <span class="info-value">
-                                <%= exchangeRequest.getNgayTao() != null ? 
-                                    new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(exchangeRequest.getNgayTao()) : 
-                                    "Chưa xác định" %>
-                            </span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Trạng thái:</span>
-                            <span class="info-value">
-                                <span class="status-badge status-<%= exchangeRequest.getTrangThai().toLowerCase() %>">
-                                    <%= exchangeRequest.getTrangThai() %>
+                        <div class="exchange-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Mã thu mua:</span>
+                                <span class="info-value">#<%= exchangeRequest.getMaTMC() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Họ và tên:</span>
+                                <span class="info-value">
+                                    <%= userProfile != null && userProfile.getHoTen() != null && !userProfile.getHoTen().trim().isEmpty() ? 
+                                        userProfile.getHoTen() : "Chưa cập nhật" %>
                                 </span>
-                            </span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Số điện thoại:</span>
+                                <span class="info-value">
+                                    <%= userProfile != null && userProfile.getSoDT() != null && !userProfile.getSoDT().trim().isEmpty() ? 
+                                        userProfile.getSoDT() : "Chưa cập nhật" %>
+                                </span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Khu vực:</span>
+                                <span class="info-value"><%= exchangeRequest.getDiaChi() != null ? exchangeRequest.getDiaChi() : "N/A" %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Tên thiết bị:</span>
+                                <span class="info-value"><%= exchangeRequest.getTenMay() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Hãng sản xuất:</span>
+                                <span class="info-value"><%= exchangeRequest.getHangSX() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Tình trạng:</span>
+                                <span class="info-value"><%= exchangeRequest.getTinhTrang() %></span>
+                            </div>
+                            
+                            <% if (exchangeRequest.getSanPhamLienQuan() != null && !exchangeRequest.getSanPhamLienQuan().trim().isEmpty()) { %>
+                            <div class="info-item">
+                                <span class="info-label">Sản phẩm đổi:</span>
+                                <span class="info-value"><%= exchangeRequest.getSanPhamLienQuan() %></span>
+                            </div>
+                            <% } %>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Thời gian:</span>
+                                <span class="info-value">Trong vòng 24h</span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Giá khách hàng:</span>
+                                <span class="info-value">
+                                    <% 
+                                        if (exchangeRequest.getGiaDeXuat() != null && exchangeRequest.getGiaDeXuat().compareTo(java.math.BigDecimal.ZERO) > 0) {
+                                            out.print(String.format("%,.0f", exchangeRequest.getGiaDeXuat()) + " ₫");
+                                        } else {
+                                            out.print("Chưa có");
+                                        }
+                                    %>
+                                </span>
+                            </div>
+                            
+                            <div class="info-item total-item">
+                                <span class="info-label">Giá cửa hàng:</span>
+                                <span class="info-value" style="background: #e3f2fd; padding: 4px 8px; border-radius: 4px; color: #1976d2; font-weight: bold;">
+                                    <% 
+                                        if (exchangeRequest.getGiaThoaThuan() != null && exchangeRequest.getGiaThoaThuan().compareTo(java.math.BigDecimal.ZERO) > 0) {
+                                            out.print(String.format("%,.0f", exchangeRequest.getGiaThoaThuan()) + " ₫");
+                                        } else {
+                                            out.print("Đang chờ admin định giá");
+                                        }
+                                    %>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Price Comparison Section -->
+                    <div class="price-highlight">
+                        <div style="text-align: center; margin-bottom: 15px;">
+                            <i class="fas fa-balance-scale" style="font-size: 24px; margin-right: 10px; color: #ff9800;"></i>
+                            <strong style="font-size: 18px;">So sánh giá đề xuất</strong>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 20px;">
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 14px; color: #666; margin-bottom: 8px; font-weight: 600;">Khách hàng đề xuất</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #1976d2;">
+                                    <% 
+                                        if (exchangeRequest.getGiaDeXuat() != null && exchangeRequest.getGiaDeXuat().compareTo(java.math.BigDecimal.ZERO) > 0) {
+                                            out.print(String.format("%,.0f", exchangeRequest.getGiaDeXuat()) + " ₫");
+                                        } else {
+                                            out.print("Chưa có");
+                                        }
+                                    %>
+                                </div>
+                            </div>
+                            <div style="font-size: 28px; color: #ff9800; margin: 0 30px;">
+                                <i class="fas fa-arrows-alt-h"></i>
+                            </div>
+                            <div style="text-align: center; flex: 1;">
+                                <div style="font-size: 14px; color: #666; margin-bottom: 8px; font-weight: 600;">Cửa hàng đề xuất</div>
+                                <div style="font-size: 20px; font-weight: bold; color: #e65100;">
+                                    <% 
+                                        if (exchangeRequest.getGiaThoaThuan() != null && exchangeRequest.getGiaThoaThuan().compareTo(java.math.BigDecimal.ZERO) > 0) {
+                                            out.print(String.format("%,.0f", exchangeRequest.getGiaThoaThuan()) + " ₫");
+                                        } else {
+                                            out.print("Đang chờ định giá");
+                                        }
+                                    %>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     

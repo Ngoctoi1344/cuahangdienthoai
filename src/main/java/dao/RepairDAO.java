@@ -78,8 +78,30 @@ public class RepairDAO {
                 request.setMaND(rs.getInt("MaND"));
                 request.setTenThietBi(rs.getString("TenThietBi"));
                 request.setMoTaLoi(rs.getString("MoTaLoi"));
-                request.setChiPhiDuKien(rs.getDouble("ChiPhiDuKien"));
-                request.setChiPhiThucTe((Double) rs.getObject("ChiPhiThucTe"));
+                // Handle BigDecimal to Double conversion safely for ChiPhiDuKien
+                Object chiPhiDuKienObj = rs.getObject("ChiPhiDuKien");
+                if (chiPhiDuKienObj != null) {
+                    if (chiPhiDuKienObj instanceof java.math.BigDecimal) {
+                        request.setChiPhiDuKien(((java.math.BigDecimal) chiPhiDuKienObj).doubleValue());
+                    } else if (chiPhiDuKienObj instanceof Double) {
+                        request.setChiPhiDuKien((Double) chiPhiDuKienObj);
+                    } else {
+                        request.setChiPhiDuKien(0.0);
+                    }
+                } else {
+                    request.setChiPhiDuKien(0.0);
+                }
+                // Handle BigDecimal to Double conversion safely
+                Object chiPhiThucTeObj = rs.getObject("ChiPhiThucTe");
+                if (chiPhiThucTeObj != null) {
+                    if (chiPhiThucTeObj instanceof java.math.BigDecimal) {
+                        request.setChiPhiThucTe(((java.math.BigDecimal) chiPhiThucTeObj).doubleValue());
+                    } else if (chiPhiThucTeObj instanceof Double) {
+                        request.setChiPhiThucTe((Double) chiPhiThucTeObj);
+                    }
+                } else {
+                    request.setChiPhiThucTe(null);
+                }
                 request.setTrangThai(rs.getString("TrangThai"));
                 request.setNgayTiepNhan(rs.getTimestamp("NgayTiepNhan"));
                 request.setNgayHoanTat(rs.getTimestamp("NgayHoanTat"));
@@ -124,8 +146,30 @@ public class RepairDAO {
                 request.setMaND(rs.getInt("MaND"));
                 request.setTenThietBi(rs.getString("TenThietBi"));
                 request.setMoTaLoi(rs.getString("MoTaLoi"));
-                request.setChiPhiDuKien(rs.getDouble("ChiPhiDuKien"));
-                request.setChiPhiThucTe((Double) rs.getObject("ChiPhiThucTe"));
+                // Handle BigDecimal to Double conversion safely for ChiPhiDuKien
+                Object chiPhiDuKienObj = rs.getObject("ChiPhiDuKien");
+                if (chiPhiDuKienObj != null) {
+                    if (chiPhiDuKienObj instanceof java.math.BigDecimal) {
+                        request.setChiPhiDuKien(((java.math.BigDecimal) chiPhiDuKienObj).doubleValue());
+                    } else if (chiPhiDuKienObj instanceof Double) {
+                        request.setChiPhiDuKien((Double) chiPhiDuKienObj);
+                    } else {
+                        request.setChiPhiDuKien(0.0);
+                    }
+                } else {
+                    request.setChiPhiDuKien(0.0);
+                }
+                // Handle BigDecimal to Double conversion safely
+                Object chiPhiThucTeObj = rs.getObject("ChiPhiThucTe");
+                if (chiPhiThucTeObj != null) {
+                    if (chiPhiThucTeObj instanceof java.math.BigDecimal) {
+                        request.setChiPhiThucTe(((java.math.BigDecimal) chiPhiThucTeObj).doubleValue());
+                    } else if (chiPhiThucTeObj instanceof Double) {
+                        request.setChiPhiThucTe((Double) chiPhiThucTeObj);
+                    }
+                } else {
+                    request.setChiPhiThucTe(null);
+                }
                 request.setTrangThai(rs.getString("TrangThai"));
                 request.setNgayTiepNhan(rs.getTimestamp("NgayTiepNhan"));
                 request.setNgayHoanTat(rs.getTimestamp("NgayHoanTat"));

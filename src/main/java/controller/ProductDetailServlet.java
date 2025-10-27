@@ -17,7 +17,6 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
-@WebServlet("/product-detail")
 public class ProductDetailServlet extends HttpServlet {
     private static final long serialVersionUID = 1L;
 

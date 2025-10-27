@@ -1,0 +1,465 @@
+/* ===== CSS CHUNG CHO TRANG QUẢN TRỊ ĐƠN HÀNG ===== */
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+/* Container chính */
+.admin-container {
+    background: white;
+    border-radius: 8px;
+    padding: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    overflow: hidden;
+    margin: 20px;
+}
+
+/* Tiêu đề */
+.admin-container h1 {
+    color: #333;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    padding: 20px 20px 0;
+}
+
+/* Toolbar */
+.admin-container .toolbar {
+    padding: 0 20px 20px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* Bảng đơn hàng */
+.admin-container .order-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-container .order-table th {
+    background-color: #f8f9fa;
+    color: #333;
+    font-weight: 600;
+    text-align: left;
+    padding: 12px 15px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.admin-container .order-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+}
+
+.admin-container .order-table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Cột số điện thoại */
+.admin-container .order-table .phone-number {
+    font-family: monospace;
+    font-size: 13px;
+}
+
+/* Cột giá tiền */
+.admin-container .order-table .price {
+    text-align: right;
+    font-weight: 500;
+    color: #333;
+}
+
+/* Badge trạng thái */
+.admin-container .status-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.admin-container .status-pending {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.admin-container .status-shipping {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.admin-container .status-paid {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.admin-container .status-delivered {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.admin-container .status-cancelled {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Xử lý đơn */
+.admin-container .order-processing {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.admin-container .process-btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.admin-container .confirm-btn {
+    background-color: #28a745;
+    color: white;
+}
+
+.admin-container .confirm-btn:hover {
+    background-color: #218838;
+    color: white;
+    text-decoration: none;
+}
+
+.admin-container .payment-btn {
+    background-color: #17a2b8;
+    color: white;
+}
+
+.admin-container .payment-btn:hover {
+    background-color: #138496;
+    color: white;
+    text-decoration: none;
+}
+
+.admin-container .complete-btn {
+    background-color: #007bff;
+    color: white;
+}
+
+.admin-container .complete-btn:hover {
+    background-color: #0069d9;
+    color: white;
+    text-decoration: none;
+}
+
+.admin-container .cancel-btn {
+    background-color: #dc3545;
+    color: white;
+}
+
+.admin-container .cancel-btn:hover {
+    background-color: #c82333;
+    color: white;
+    text-decoration: none;
+}
+
+.admin-container .no-action {
+    color: #6c757d;
+    font-style: italic;
+}
+
+/* Xem chi tiết */
+.admin-container .view-detail {
+    color: #007bff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.admin-container .view-detail:hover {
+    text-decoration: underline;
+}
+
+/* Phân trang */
+.admin-container .pagination {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    gap: 5px;
+}
+
+.admin-container .page-link {
+    display: inline-block;
+    padding: 8px 12px;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    color: #007bff;
+    text-decoration: none;
+    font-size: 14px;
+    transition: all 0.2s;
+}
+
+.admin-container .page-link:hover {
+    background-color: #e9ecef;
+    color: #0056b3;
+    text-decoration: none;
+}
+
+.admin-container .page-link.current {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Nút tạo đơn hàng */
+.admin-container .btn-primary {
+    background-color: #40c4ff;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+
+.admin-container .btn-primary:hover {
+    background-color: #00b0ff;
+    color: white;
+    text-decoration: none;
+}
+
+/* Breadcrumb */
+.admin-container .breadcrumb {
+    padding: 15px 20px;
+    background-color: #f8f9fa;
+    color: #6c757d;
+    font-size: 14px;
+    border-bottom: 1px solid #dee2e6;
+}
+
+/* ===== TRANG TẠO ĐƠN HÀNG ===== */
+
+/* Form styles */
+form {
+    padding: 0 20px 20px;
+}
+
+form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #333;
+    font-size: 14px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="email"],
+form input[type="password"],
+form input[type="datetime-local"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    transition: border-color 0.3s;
+    box-sizing: border-box;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #40c4ff;
+    box-shadow: 0 0 0 2px rgba(64, 196, 255, 0.2);
+}
+
+/* Form actions */
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.form-actions button {
+    background: #40c4ff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.form-actions button:hover {
+    background: #00b0ff;
+}
+
+.form-actions .btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #6c757d;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.form-actions .btn:hover {
+    background: #5a6268;
+    color: white;
+    text-decoration: none;
+}
+
+/* Required field indicator */
+form label:after {
+    content: " *";
+    color: #f44336;
+}
+
+/* Select dropdown styling */
+form select {
+    background: white;
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+/* Small text helper */
+small {
+    display: block;
+    margin-top: -15px;
+    margin-bottom: 20px;
+    color: #666;
+    font-size: 12px;
+}
+
+/* Error Message */
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 3px;
+    margin: 10px 20px;
+    border: 1px solid #f5c6cb;
+    font-size: 13px;
+}
+
+/* Success Message */
+.success-message {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px 15px;
+    border-radius: 3px;
+    margin: 10px 20px;
+    border: 1px solid #c3e6cb;
+    font-size: 13px;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 768px) {
+    .admin-container {
+        margin: 10px;
+        border-radius: 4px;
+    }
+    
+    .admin-container h1 {
+        font-size: 20px;
+        padding: 15px 15px 0;
+    }
+    
+    .admin-container .order-table {
+        font-size: 12px;
+    }
+    
+    .admin-container .order-table th,
+    .admin-container .order-table td {
+        padding: 8px 10px;
+    }
+    
+    .admin-container .order-processing {
+        flex-direction: column;
+        gap: 5px;
+    }
+    
+    .admin-container .pagination {
+        flex-wrap: wrap;
+    }
+    
+    .admin-container .page-link {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    form {
+        padding: 0 15px 15px;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .form-actions button,
+    .form-actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 576px) {
+    .admin-container .order-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    
+    .admin-container .toolbar {
+        justify-content: center;
+    }
+    
+    .admin-container .btn-primary {
+        width: 100%;
+        text-align: center;
+    }
+    
+    form input[type="text"],
+    form input[type="number"],
+    form input[type="email"],
+    form input[type="password"],
+    form input[type="datetime-local"],
+    form select {
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    
+    form label {
+        font-size: 13px;
+    }
+    
+    .form-actions button,
+    .form-actions .btn {
+        padding: 8px 16px;
+        font-size: 13px;
+    }
+}

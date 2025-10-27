@@ -9,8 +9,30 @@
     String userRole = (String) session.getAttribute("userRole");
     Integer userId = (Integer) session.getAttribute("userId");
     
-    // Lấy userProfile từ request (được set bởi ExchangeServlet)
-    model.UserProfile userProfile = (model.UserProfile) request.getAttribute("userProfile");
+    
+    // Tự load userProfile từ database dựa trên userId từ session
+    model.UserProfile userProfile = null;
+    if (userId != null) {
+        dao.ProfileDAO profileDAO = new dao.ProfileDAO();
+        // Thử lấy từ bảng nguoidung trước
+        userProfile = profileDAO.getUserById(userId);
+        
+        // Nếu không tìm thấy trong nguoidung, thử lấy từ taikhoan
+        if (userProfile == null) {
+            userProfile = profileDAO.getUserFromTaikhoan(userId);
+        }
+        
+        // Nếu vẫn không tìm thấy, tạo từ session
+        if (userProfile == null) {
+            userProfile = new model.UserProfile();
+            userProfile.setMaND(userId);
+            userProfile.setHoTen(userName);
+            userProfile.setEmail(null);
+            userProfile.setSoDT(null);
+            userProfile.setDiaChi(null);
+            userProfile.setVaiTro(userRole != null ? userRole : "KhachHang");
+        }
+    }
     
     // Lấy error message nếu có
     String errorMessage = (String) request.getAttribute("error");
@@ -281,100 +303,6 @@
             border: 1px solid #f5c6cb;
         }
         
-        /* Exchange History Styles */
-        .exchange-history {
-            margin-bottom: 40px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 10px;
-            border: 1px solid #e9ecef;
-        }
-        
-        .exchange-history h3 {
-            color: #333;
-            margin-bottom: 20px;
-            font-size: 20px;
-            border-bottom: 2px solid #007bff;
-            padding-bottom: 10px;
-        }
-        
-        .history-list {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-        
-        .history-item {
-            background: white;
-            border-radius: 8px;
-            padding: 15px;
-            border: 1px solid #dee2e6;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        }
-        
-        .history-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 10px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #e9ecef;
-        }
-        
-        .request-id {
-            font-weight: bold;
-            color: #007bff;
-        }
-        
-        .request-status {
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        
-        .status-choduyet {
-            background: #fff3cd;
-            color: #856404;
-        }
-        
-        .status-dangdinhgia {
-            background: #d1ecf1;
-            color: #0c5460;
-        }
-        
-        .status-hoantat {
-            background: #d4edda;
-            color: #155724;
-        }
-        
-        .history-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
-        
-        .device-info {
-            grid-column: 1 / -1;
-            font-size: 16px;
-            margin-bottom: 5px;
-        }
-        
-        .device-condition, .proposed-price, .agreed-price, .upgrade-product, .request-date {
-            font-size: 14px;
-            color: #666;
-        }
-        
-        .agreed-price {
-            color: #28a745;
-            font-weight: bold;
-        }
-        
-        .proposed-price {
-            color: #ffc107;
-            font-weight: bold;
-        }
         
         .recaptcha-container {
             text-align: center;
@@ -555,7 +483,11 @@
                             </div>
                             <div class="user-dropdown" id="userDropdown">
                                 <a href="${pageContext.request.contextPath}/profile"><i class="far fa-user"></i> Trang cá nhân</a>
-                                <a href="${pageContext.request.contextPath}/views/order-success.jsp"><i class="fas fa-box"></i> Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/orders"><i class="fas fa-box"></i> Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/user-services"><i class="fas fa-tools"></i> Thu mua - Sửa chữa</a>
+                                <% if ("Admin".equals(userRole)) { %>
+                                <a href="${pageContext.request.contextPath}/admin/index.jsp"><i class="fas fa-cog"></i> Quản trị</a>
+                                <% } %>
                                 <hr>
                                 <a href="${pageContext.request.contextPath}/views/logout.jsp" class="logout-link"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
                             </div>
@@ -629,56 +561,6 @@
                     </div>
                 <% } %>
                 
-                <!-- Lịch sử thu mua -->
-                <% if (userId != null) { %>
-                    <%
-                        java.util.List<model.ExchangeRequest> exchangeHistory = 
-                            (java.util.List<model.ExchangeRequest>) request.getAttribute("exchangeHistory");
-                        if (exchangeHistory != null && !exchangeHistory.isEmpty()) {
-                    %>
-                    <div class="exchange-history">
-                        <h3>Lịch sử thu mua của bạn</h3>
-                        <div class="history-list">
-                            <% for (model.ExchangeRequest exchangeRequest : exchangeHistory) { %>
-                                <div class="history-item">
-                                    <div class="history-header">
-                                        <span class="request-id">Mã yêu cầu: #<%= exchangeRequest.getMaTMC() %></span>
-                                        <span class="request-status status-<%= exchangeRequest.getTrangThai().toLowerCase() %>">
-                                            <%= exchangeRequest.getTrangThai() %>
-                                        </span>
-                                    </div>
-                                    <div class="history-content">
-                                        <div class="device-info">
-                                            <strong><%= exchangeRequest.getTenMay() %></strong> - <%= exchangeRequest.getHangSX() %>
-                                        </div>
-                                        <div class="device-condition">
-                                            Tình trạng: <%= exchangeRequest.getTinhTrang() %>
-                                        </div>
-                                        <% if (exchangeRequest.getGiaDeXuat() != null) { %>
-                                            <div class="proposed-price">
-                                                Giá đề xuất: <%= java.text.NumberFormat.getInstance(new java.util.Locale("vi", "VN")).format(exchangeRequest.getGiaDeXuat()) %> ₫
-                                            </div>
-                                        <% } %>
-                                        <% if (exchangeRequest.getGiaThoaThuan() != null) { %>
-                                            <div class="agreed-price">
-                                                Giá thỏa thuận: <%= java.text.NumberFormat.getInstance(new java.util.Locale("vi", "VN")).format(exchangeRequest.getGiaThoaThuan()) %> ₫
-                                            </div>
-                                        <% } %>
-                                        <% if (exchangeRequest.getSanPhamLienQuan() != null && !exchangeRequest.getSanPhamLienQuan().equals("không")) { %>
-                                            <div class="upgrade-product">
-                                                Sản phẩm muốn đổi: <%= exchangeRequest.getSanPhamLienQuan() %>
-                                            </div>
-                                        <% } %>
-                                        <div class="request-date">
-                                            Ngày tạo: <%= new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm").format(exchangeRequest.getNgayTao()) %>
-                                        </div>
-                                    </div>
-                                </div>
-                            <% } %>
-                        </div>
-                    </div>
-                    <% } %>
-                <% } %>
                 
                 <form action="${pageContext.request.contextPath}/exchange" method="post" class="exchange-form" onsubmit="return submitForm()">
                     <div class="form-grid">

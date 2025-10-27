@@ -14,7 +14,6 @@ import java.sql.Date;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 
-@WebServlet("/profile")
 public class ProfileServlet extends HttpServlet {
     
     @Override

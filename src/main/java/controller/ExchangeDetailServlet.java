@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-@WebServlet("/exchange-detail")
 public class ExchangeDetailServlet extends HttpServlet {
     
     private ExchangeDAO exchangeDAO = new ExchangeDAO();
@@ -78,14 +77,21 @@ public class ExchangeDetailServlet extends HttpServlet {
             return;
         }
         
-        // Lấy thông tin user từ database
+        // Lấy thông tin user từ database dựa trên MaND của đơn thu mua
         UserProfile userProfile = null;
-        if (userId != null) {
-            userProfile = profileDAO.getUserById(userId);
+        if (exchangeRequest.getMaND() > 0) {
+            // Thử lấy từ bảng nguoidung trước
+            userProfile = profileDAO.getUserById(exchangeRequest.getMaND());
+            
+            // Nếu không tìm thấy trong nguoidung, thử lấy từ taikhoan
             if (userProfile == null) {
-                // Fallback: Tạo từ session
+                userProfile = profileDAO.getUserFromTaikhoan(exchangeRequest.getMaND());
+            }
+            
+            // Nếu vẫn không tìm thấy, tạo từ session
+            if (userProfile == null) {
                 userProfile = new UserProfile();
-                userProfile.setMaND(userId);
+                userProfile.setMaND(exchangeRequest.getMaND());
                 userProfile.setHoTen(userName);
                 userProfile.setEmail(null);
                 userProfile.setSoDT(null);
@@ -93,6 +99,12 @@ public class ExchangeDetailServlet extends HttpServlet {
                 userProfile.setVaiTro(userRole != null ? userRole : "KhachHang");
             }
         }
+        
+        System.out.println("ExchangeDetailServlet.doGet - User profile info:");
+        System.out.println("  - MaND: " + (userProfile != null ? userProfile.getMaND() : "null"));
+        System.out.println("  - HoTen: " + (userProfile != null ? userProfile.getHoTen() : "null"));
+        System.out.println("  - SoDT: " + (userProfile != null ? userProfile.getSoDT() : "null"));
+        System.out.println("  - DiaChi: " + (userProfile != null ? userProfile.getDiaChi() : "null"));
         
         // Set attributes cho JSP
         request.setAttribute("exchangeRequest", exchangeRequest);

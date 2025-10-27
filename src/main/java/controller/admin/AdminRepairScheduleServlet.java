@@ -12,12 +12,15 @@ import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
 
-@WebServlet(name = "AdminRepairScheduleServlet", urlPatterns = {"/AdminRepairScheduleServlet"})
 public class AdminRepairScheduleServlet extends HttpServlet {
     private RepairScheduleService service = new RepairScheduleService();
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setContentType("text/html; charset=UTF-8");
+        
         String action = req.getParameter("action");
         if (action == null) action = "list";
 
@@ -53,6 +56,9 @@ public class AdminRepairScheduleServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setContentType("text/html; charset=UTF-8");
+        
         String action = req.getParameter("action");
 
         try {
@@ -252,6 +258,7 @@ public class AdminRepairScheduleServlet extends HttpServlet {
         } catch (Exception e) {
             r.setChiPhiDuKien(null);
         }
+        
         try {
             String chiPhiThucTe = req.getParameter("chiPhiThucTe");
             if (chiPhiThucTe != null && !chiPhiThucTe.trim().isEmpty()) {

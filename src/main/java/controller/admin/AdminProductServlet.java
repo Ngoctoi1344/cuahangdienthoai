@@ -3,12 +3,9 @@ package controller.admin;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.nio.file.Paths;
 import java.util.List;
-import java.util.ArrayList;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
-import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
@@ -18,7 +15,6 @@ import model.admin.Product;
 import service.admin.ProductService;
 import service.admin.BrandService;
 
-@WebServlet(name = "AdminProductServlet", urlPatterns = "/admin/product/*")
 @MultipartConfig(
     fileSizeThreshold = 1024 * 1024 * 2,
     maxFileSize = 1024 * 1024 * 10,
@@ -27,6 +23,7 @@ import service.admin.BrandService;
 public class AdminProductServlet extends HttpServlet {
     private ProductService productService = new ProductService();
     private BrandService brandService = new BrandService();
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -281,9 +278,19 @@ public class AdminProductServlet extends HttpServlet {
             throw new IllegalArgumentException("Số lượng không được để trống");
         }
 
+        // Xử lý upload file ảnh
         Part filePart = request.getPart("hinhAnhFile");
+        System.out.println("File part: " + (filePart != null ? "exists" : "null"));
+        
         if (filePart != null && filePart.getSize() > 0) {
-            String originalFileName = Paths.get(filePart.getSubmittedFileName()).getFileName().toString();
+            System.out.println("File size: " + filePart.getSize() + " bytes");
+            String originalFileName = filePart.getSubmittedFileName();
+            System.out.println("Original filename: " + originalFileName);
+            
+            // Kiểm tra tên file
+            if (originalFileName == null || originalFileName.trim().isEmpty()) {
+                throw new IllegalArgumentException("Tên file không hợp lệ");
+            }
             
             String extension = "";
             int lastDot = originalFileName.lastIndexOf('.');
@@ -292,20 +299,53 @@ public class AdminProductServlet extends HttpServlet {
             }
             
             if (!extension.matches("\\.(jpg|jpeg|png|gif|webp)")) {
-                throw new IllegalArgumentException("Chỉ chấp nhận file ảnh (jpg, jpeg, png, gif, webp)");
+                throw new IllegalArgumentException("Chỉ chấp nhận file ảnh (jpg, jpeg, png, gif, webp). File hiện tại: " + extension);
             }
             
+            // Tạo tên file unique
             String fileName = System.currentTimeMillis() + "_" + originalFileName;
+            System.out.println("Generated filename: " + fileName);
             
+            // Tạo thư mục upload
             String uploadDir = getServletContext().getRealPath("/image");
-            File uploadFolder = new File(uploadDir);
-            if (!uploadFolder.exists()) uploadFolder.mkdirs();
+            System.out.println("Upload directory: " + uploadDir);
             
+            File uploadFolder = new File(uploadDir);
+            if (!uploadFolder.exists()) {
+                boolean created = uploadFolder.mkdirs();
+                System.out.println("Created upload directory: " + created);
+                if (!created) {
+                    throw new IOException("Không thể tạo thư mục upload: " + uploadDir);
+                }
+            }
+            
+            // Kiểm tra quyền ghi
+            if (!uploadFolder.canWrite()) {
+                throw new IOException("Không có quyền ghi vào thư mục: " + uploadDir);
+            }
+            
+            // Lưu file
             String uploadPath = uploadDir + File.separator + fileName;
-            filePart.write(uploadPath);
-            product.setHinhAnh(fileName);
-        } else if (existing != null) {
-            product.setHinhAnh(existing.getHinhAnh());
+            System.out.println("Upload path: " + uploadPath);
+            
+            try {
+                filePart.write(uploadPath);
+                product.setHinhAnh(fileName);
+                System.out.println("✅ File uploaded successfully: " + uploadPath);
+                System.out.println("✅ Image filename saved to database: " + fileName);
+            } catch (IOException e) {
+                System.err.println("❌ Error writing file: " + e.getMessage());
+                e.printStackTrace();
+                throw new IOException("Không thể lưu file ảnh: " + e.getMessage());
+            }
+        } else {
+            System.out.println("No file uploaded or file is empty");
+            if (existing != null) {
+                product.setHinhAnh(existing.getHinhAnh());
+                System.out.println("Keeping existing image: " + existing.getHinhAnh());
+            } else {
+                System.out.println("No existing image to keep");
+            }
         }
 
         String moTa = request.getParameter("moTa");

@@ -11,7 +11,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-@WebServlet("/exchange-success")
 public class ExchangeSuccessServlet extends HttpServlet {
     
     private ExchangeDAO exchangeDAO = new ExchangeDAO();

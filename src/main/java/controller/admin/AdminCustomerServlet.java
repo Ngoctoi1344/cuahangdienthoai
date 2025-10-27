@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -14,14 +15,12 @@ import javax.servlet.http.HttpSession;
 import model.admin.Customer;
 import service.admin.CustomerService;
 
-@WebServlet(name = "AdminCustomerServlet", urlPatterns = "/admin/customer/*")
 public class AdminCustomerServlet extends HttpServlet {
     private CustomerService customerService = new CustomerService();
 
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // THÊM: Set encoding cho request/response
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
@@ -62,7 +61,6 @@ public class AdminCustomerServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // THÊM: Set encoding cho request/response
         request.setCharacterEncoding("UTF-8");
         response.setCharacterEncoding("UTF-8");
         response.setContentType("text/html; charset=UTF-8");
@@ -87,12 +85,7 @@ public class AdminCustomerServlet extends HttpServlet {
     }
 
     private void addCustomer(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        // THÊM: Đảm bảo encoding trước khi xử lý parameters
-        if (request.getCharacterEncoding() == null) {
-            request.setCharacterEncoding("UTF-8");
-        }
-        
-        Customer customer = extractPartialCustomerFromRequest(request, null, 0, 0);
+        Customer customer = extractPartialCustomerFromRequest(request, null, 0, 0); // Sử dụng null cho existing khi thêm mới
         System.out.println("Adding customer: " + customer.getHoTen() + ", Email: " + customer.getEmail());
         customerService.addCustomer(customer);
         setSuccessMessage(request, "Thêm khách hàng thành công");
@@ -100,11 +93,6 @@ public class AdminCustomerServlet extends HttpServlet {
     }
 
     private void updateCustomer(HttpServletRequest request, HttpServletResponse response) throws Exception {
-        // THÊM: Đảm bảo encoding trước khi xử lý parameters
-        if (request.getCharacterEncoding() == null) {
-            request.setCharacterEncoding("UTF-8");
-        }
-        
         int maND = Integer.parseInt(request.getParameter("maND"));
         int maTK = Integer.parseInt(request.getParameter("maTK"));
         Customer existing = customerService.getCustomerById(maND);
@@ -123,15 +111,6 @@ public class AdminCustomerServlet extends HttpServlet {
     }
 
     private Customer extractPartialCustomerFromRequest(HttpServletRequest request, Customer existing, int maND, int maTK) throws ParseException {
-        // THÊM: Đảm bảo encoding
-        if (request.getCharacterEncoding() == null) {
-            try {
-                request.setCharacterEncoding("UTF-8");
-            } catch (Exception e) {
-                System.out.println("Encoding setting failed: " + e.getMessage());
-            }
-        }
-        
         Customer customer = new Customer();
         customer.setMaND(maND);
         customer.setMaTK(maTK);
@@ -157,28 +136,16 @@ public class AdminCustomerServlet extends HttpServlet {
 
         // Chỉ cập nhật các trường có giá trị mới
         String hoTen = request.getParameter("hoTen");
-        if (hoTen != null && !hoTen.isEmpty()) {
-            customer.setHoTen(hoTen.trim());
-            System.out.println("Setting HoTen: " + hoTen.trim());
-        }
+        if (hoTen != null && !hoTen.isEmpty()) customer.setHoTen(hoTen);
 
         String email = request.getParameter("email");
-        if (email != null && !email.isEmpty()) {
-            customer.setEmail(email.trim());
-            System.out.println("Setting Email: " + email.trim());
-        }
+        if (email != null && !email.isEmpty()) customer.setEmail(email);
 
         String soDT = request.getParameter("soDT");
-        if (soDT != null && !soDT.isEmpty()) {
-            customer.setSoDT(soDT.trim());
-            System.out.println("Setting SoDT: " + soDT.trim());
-        }
+        if (soDT != null && !soDT.isEmpty()) customer.setSoDT(soDT);
 
         String diaChi = request.getParameter("diaChi");
-        if (diaChi != null && !diaChi.isEmpty()) {
-            customer.setDiaChi(diaChi.trim());
-            System.out.println("Setting DiaChi: " + diaChi.trim());
-        }
+        if (diaChi != null && !diaChi.isEmpty()) customer.setDiaChi(diaChi);
 
         String ngayTaoStr = request.getParameter("ngayTao");
         if (ngayTaoStr != null && !ngayTaoStr.isEmpty()) {
@@ -186,22 +153,13 @@ public class AdminCustomerServlet extends HttpServlet {
         }
 
         String tenDangNhap = request.getParameter("tenDangNhap");
-        if (tenDangNhap != null && !tenDangNhap.isEmpty()) {
-            customer.setTenDangNhap(tenDangNhap.trim());
-            System.out.println("Setting TenDangNhap: " + tenDangNhap.trim());
-        }
+        if (tenDangNhap != null && !tenDangNhap.isEmpty()) customer.setTenDangNhap(tenDangNhap);
 
         String matKhau = request.getParameter("matKhau");
-        if (matKhau != null && !matKhau.isEmpty()) {
-            customer.setMatKhau(matKhau.trim());
-            System.out.println("Setting MatKhau: " + matKhau.trim());
-        }
+        if (matKhau != null && !matKhau.isEmpty()) customer.setMatKhau(matKhau);
 
         String vaiTro = request.getParameter("vaiTro");
-        if (vaiTro != null && !vaiTro.isEmpty()) {
-            customer.setVaiTro(vaiTro.trim());
-            System.out.println("Setting VaiTro: " + vaiTro.trim());
-        }
+        if (vaiTro != null && !vaiTro.isEmpty()) customer.setVaiTro(vaiTro);
 
         String trangThaiStr = request.getParameter("trangThai");
         if (trangThaiStr != null) customer.setTrangThai("on".equals(trangThaiStr));

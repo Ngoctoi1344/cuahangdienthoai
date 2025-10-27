@@ -14,7 +14,6 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/user-services")
 public class UserServicesServlet extends HttpServlet {
     
     private ExchangeDAO exchangeDAO = new ExchangeDAO();

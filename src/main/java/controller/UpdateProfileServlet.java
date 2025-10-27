@@ -13,7 +13,6 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
 
-@WebServlet("/update-profile")
 public class UpdateProfileServlet extends HttpServlet {
     
     @Override

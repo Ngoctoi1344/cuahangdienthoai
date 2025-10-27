@@ -15,7 +15,6 @@ import java.io.IOException;
 import java.math.BigDecimal;
 import java.util.List;
 
-@WebServlet("/exchange")
 public class ExchangeServlet extends HttpServlet {
     
     private ExchangeDAO exchangeDAO = new ExchangeDAO();
@@ -38,22 +37,23 @@ public class ExchangeServlet extends HttpServlet {
         System.out.println("  - userName: " + userName);
         System.out.println("  - userRole: " + userRole);
         
-        // Lấy thông tin user từ database (sử dụng ProfileDAO giống như RepairServlet)
+        // Lấy thông tin user từ database dựa trên userId từ session
         UserProfile userProfile = null;
         if (userId != null) {
             System.out.println("=== ExchangeServlet.doGet - START FETCHING USER INFO ===");
             System.out.println("ExchangeServlet.doGet - Using ProfileDAO.getUserById() for userId: " + userId);
-            userProfile = profileDAO.getUserById(userId);
-            System.out.println("ExchangeServlet.doGet - ProfileDAO.getUserById() returned: " + (userProfile != null ? "NOT NULL" : "NULL"));
             
-            if (userProfile != null) {
-                System.out.println("ExchangeServlet.doGet - SUCCESS! Loaded user from database:");
-                System.out.println("  - MaND: " + userProfile.getMaND());
-                System.out.println("  - HoTen: " + userProfile.getHoTen());
-                System.out.println("  - Email: " + userProfile.getEmail());
-                System.out.println("  - SoDT: " + userProfile.getSoDT());
-                System.out.println("  - DiaChi: " + userProfile.getDiaChi());
-            } else {
+            // Thử lấy từ bảng nguoidung trước
+            userProfile = profileDAO.getUserById(userId);
+            
+            // Nếu không tìm thấy trong nguoidung, thử lấy từ taikhoan
+            if (userProfile == null) {
+                System.out.println("ExchangeServlet.doGet - User not found in nguoidung, trying taikhoan...");
+                userProfile = profileDAO.getUserFromTaikhoan(userId);
+            }
+            
+            // Nếu vẫn không tìm thấy, tạo từ session
+            if (userProfile == null) {
                 System.out.println("ExchangeServlet.doGet - FALLBACK! User not found in database, creating from session");
                 userProfile = new UserProfile();
                 userProfile.setMaND(userId);
@@ -63,6 +63,13 @@ public class ExchangeServlet extends HttpServlet {
                 userProfile.setDiaChi(null);
                 userProfile.setVaiTro(userRole != null ? userRole : "KhachHang");
                 System.out.println("ExchangeServlet.doGet - Created fallback profile: " + userName);
+            } else {
+                System.out.println("ExchangeServlet.doGet - SUCCESS! Loaded user from database:");
+                System.out.println("  - MaND: " + userProfile.getMaND());
+                System.out.println("  - HoTen: " + userProfile.getHoTen());
+                System.out.println("  - Email: " + userProfile.getEmail());
+                System.out.println("  - SoDT: " + userProfile.getSoDT());
+                System.out.println("  - DiaChi: " + userProfile.getDiaChi());
             }
             System.out.println("=== ExchangeServlet.doGet - END FETCHING USER INFO ===");
         } else {
@@ -78,6 +85,16 @@ public class ExchangeServlet extends HttpServlet {
         }
         
         request.setAttribute("userProfile", userProfile);
+        
+        // Debug: Log thông tin userProfile trước khi forward
+        System.out.println("ExchangeServlet.doGet - FINAL userProfile info before forwarding:");
+        System.out.println("  - userProfile is null: " + (userProfile == null));
+        if (userProfile != null) {
+            System.out.println("  - MaND: " + userProfile.getMaND());
+            System.out.println("  - HoTen: " + userProfile.getHoTen());
+            System.out.println("  - SoDT: " + userProfile.getSoDT());
+            System.out.println("  - DiaChi: " + userProfile.getDiaChi());
+        }
         
         // Forward to exchange.jsp
         request.getRequestDispatcher("/views/exchange.jsp").forward(request, response);

@@ -11,7 +11,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-@WebServlet("/repair-success")
 public class RepairSuccessServlet extends HttpServlet {
     
     private RepairDAO repairDAO = new RepairDAO();

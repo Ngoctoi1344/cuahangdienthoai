@@ -9,6 +9,8 @@
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-components.css">
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-customer.css">
 	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-responsive.css">
+	<link rel="stylesheet" href="${pageContext.request.contextPath}/resources/cssadmin/admin-menu.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 	
 </head>
 <body>
@@ -16,7 +18,21 @@
     <div class="logo">
         <div class="logo-icon">n.u.t</div>
     </div>
-    <div class="admin-info">Admin</div>
+    <div class="admin-info">
+        <!-- Admin Menu -->
+        <div class="admin-menu">
+            <button class="admin-btn" onclick="toggleAdminDropdown()">
+                <i class="far fa-user"></i>
+                <span>Admin</span>
+                <i class="fas fa-chevron-down"></i>
+            </button>
+            <div class="admin-dropdown" id="adminDropdown">
+                <a href="${pageContext.request.contextPath}/admin/logout" class="logout-link">
+                    <i class="fas fa-sign-out-alt"></i> Đăng xuất
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
 
 <div class="admin-layout">
@@ -94,5 +110,7 @@
         </div>
     </div>
 </div>
+    <!-- JavaScript -->
+    <script src="${pageContext.request.contextPath}/resources/jsadmin/admin-menu.js"></script>
 </body>
 </html>

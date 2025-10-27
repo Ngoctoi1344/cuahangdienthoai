@@ -25,47 +25,78 @@
     <style>
         .success-container {
             max-width: 800px;
-            margin: 50px auto;
-            padding: 40px;
+            margin: 20px auto;
+            padding: 20px;
             background: #fff;
             border-radius: 10px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
             text-align: center;
         }
         
-        .success-icon {
-            font-size: 80px;
-            color: #007bff;
+        .success-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
             margin-bottom: 20px;
         }
         
-        .success-title {
-            font-size: 28px;
-            color: #333;
+        .success-left {
+            flex: 1;
+            text-align: center;
+        }
+        
+        .success-right {
+            flex: 1;
+            text-align: left;
+        }
+        
+        .success-icon {
+            font-size: 60px;
+            color: #007bff;
             margin-bottom: 10px;
+            animation: bounce 1s ease-in-out;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .success-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 15px;
             font-weight: bold;
         }
         
         .success-message {
-            font-size: 16px;
+            font-size: 14px;
             color: #666;
-            margin-bottom: 30px;
-            line-height: 1.6;
+            margin-bottom: 0;
+            line-height: 1.4;
         }
         
         .repair-info {
             background: #f8f9fa;
             border-radius: 8px;
-            padding: 30px;
-            margin: 30px 0;
+            padding: 20px;
+            margin: 20px 0;
             text-align: left;
+            border: 1px solid #e9ecef;
+        }
+        
+        .repair-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
         }
         
         .info-item {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 12px 0;
+            padding: 8px 0;
             border-bottom: 1px solid #eee;
         }
         
@@ -76,13 +107,15 @@
         .info-label {
             font-weight: 600;
             color: #333;
-            min-width: 200px;
+            min-width: 120px;
+            font-size: 14px;
         }
         
         .info-value {
             color: #666;
             text-align: right;
             flex: 1;
+            font-size: 14px;
         }
         
         .status-badge {
@@ -225,8 +258,34 @@
         
         @media (max-width: 768px) {
             .success-container {
-                margin: 20px;
-                padding: 20px;
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .success-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .success-right {
+                text-align: center;
+            }
+            
+            .success-icon {
+                font-size: 50px;
+            }
+            
+            .success-title {
+                font-size: 20px;
+            }
+            
+            .success-message {
+                font-size: 12px;
+            }
+            
+            .repair-info-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
             }
             
             .progress-steps {
@@ -293,7 +352,7 @@
                             </button>
                             <div class="user-dropdown" id="userDropdown">
                                 <a href="${pageContext.request.contextPath}/profile"><i class="far fa-user"></i> Trang cá nhân</a>
-                                <a href="${pageContext.request.contextPath}/views/order-success.jsp"><i class="fas fa-box"></i> Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/orders"><i class="fas fa-box"></i> Đơn hàng</a>
                                 <a href="${pageContext.request.contextPath}/user-services"><i class="fas fa-tools"></i> Thu mua - Sửa chữa</a>
                                 <% if ("Admin".equals(userProfile.getVaiTro())) { %>
                                 <a href="${pageContext.request.contextPath}/admin/index.jsp"><i class="fas fa-cog"></i> Quản trị</a>
@@ -370,19 +429,26 @@
                 </div>
             <% } else if (repairRequest != null) { %>
                 <div class="success-container">
-                    <!-- Success Icon -->
-                    <div class="success-icon">
-                        <i class="fas fa-check-circle"></i>
+                    <!-- Success Content - Layout ngang -->
+                    <div class="success-content">
+                        <div class="success-left">
+                            <!-- Success Icon -->
+                            <div class="success-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="success-right">
+                            <!-- Success Title -->
+                            <h1 class="success-title">Đặt lịch sửa chữa thành công!</h1>
+                            
+                            <!-- Success Message -->
+                            <p class="success-message">
+                                Cảm ơn <strong><%= userProfile != null ? userProfile.getHoTen() : "khách hàng" %></strong> đã đặt lịch sửa chữa thành công của chúng tôi.<br>
+                                KT Store sẽ sớm liên hệ với bạn để tiếp nhận và sửa chữa thiết bị.
+                            </p>
+                        </div>
                     </div>
-                    
-                    <!-- Success Title -->
-                    <h1 class="success-title">Đặt lịch sửa chữa thành công!</h1>
-                    
-                    <!-- Success Message -->
-                    <p class="success-message">
-                        Cảm ơn <strong><%= userProfile != null ? userProfile.getHoTen() : "khách hàng" %></strong> đã đặt lịch sửa chữa thành công của chúng tôi.<br>
-                        KT Store sẽ sớm liên hệ với bạn để tiếp nhận và sửa chữa thiết bị.
-                    </p>
                     
                     <!-- Progress Steps -->
                     <div class="progress-steps">
@@ -414,59 +480,59 @@
                     
                     <!-- Repair Information -->
                     <div class="repair-info">
-                        <h3 style="margin-bottom: 20px; color: #333; text-align: center;">Thông tin đặt lịch sửa chữa</h3>
+                        <h3 style="margin-bottom: 15px; color: #333; text-align: center; font-size: 18px;">Thông tin đặt lịch sửa chữa</h3>
                         
-                        <div class="info-item">
-                            <span class="info-label">Mã sửa chữa:</span>
-                            <span class="info-value">#<%= repairRequest.getMaSC() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Họ và tên:</span>
-                            <span class="info-value"><%= userProfile != null ? userProfile.getHoTen() : "N/A" %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Số điện thoại:</span>
-                            <span class="info-value"><%= userProfile != null ? userProfile.getSoDT() : "N/A" %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Email:</span>
-                            <span class="info-value"><%= userProfile != null ? userProfile.getEmail() : "N/A" %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Tên thiết bị cần sửa chữa:</span>
-                            <span class="info-value"><%= repairRequest.getTenThietBi() %></span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Loại lỗi:</span>
-                            <span class="info-value">
-                                <%= repairRequest.getMoTaLoi() %>
-                            </span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Phương thức thanh toán:</span>
-                            <span class="info-value">Khách hàng thanh toán tại cửa hàng</span>
-                        </div>
-                        
-                        <div class="info-item">
-                            <span class="info-label">Thời gian dự kiến:</span>
-                            <span class="info-value">Trong ngày ngay sau khi tiếp nhận sản phẩm</span>
-                        </div>
-                        
-                        <div class="info-item total-item">
-                            <span class="info-label">Chi phí dự kiến:</span>
-                            <span class="info-value">
-                                <% if (repairRequest.getChiPhiDuKien() > 0) { %>
-                                    <%= String.format("%,.0f", repairRequest.getChiPhiDuKien()) %>₫
-                                <% } else { %>
-                                    Cửa hàng sẽ liên hệ để báo giá
-                                <% } %>
-                            </span>
+                        <div class="repair-info-grid">
+                            <div class="info-item">
+                                <span class="info-label">Mã sửa chữa:</span>
+                                <span class="info-value">#<%= repairRequest.getMaSC() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Họ và tên:</span>
+                                <span class="info-value"><%= userProfile != null ? userProfile.getHoTen() : "N/A" %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Số điện thoại:</span>
+                                <span class="info-value"><%= userProfile != null ? userProfile.getSoDT() : "N/A" %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Email:</span>
+                                <span class="info-value"><%= userProfile != null ? userProfile.getEmail() : "N/A" %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Tên thiết bị:</span>
+                                <span class="info-value"><%= repairRequest.getTenThietBi() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Loại lỗi:</span>
+                                <span class="info-value"><%= repairRequest.getMoTaLoi() %></span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Thanh toán:</span>
+                                <span class="info-value">Tại cửa hàng</span>
+                            </div>
+                            
+                            <div class="info-item">
+                                <span class="info-label">Thời gian:</span>
+                                <span class="info-value">Trong ngày</span>
+                            </div>
+                            
+                            <div class="info-item total-item">
+                                <span class="info-label">Chi phí dự kiến:</span>
+                                <span class="info-value" style="background: #e3f2fd; padding: 4px 8px; border-radius: 4px; color: #1976d2; font-weight: bold;">
+                                    <% if (repairRequest.getChiPhiDuKien() > 0) { %>
+                                        <%= String.format("%,.0f", repairRequest.getChiPhiDuKien()) %>₫
+                                    <% } else { %>
+                                        Cửa hàng sẽ liên hệ để báo giá
+                                    <% } %>
+                                </span>
+                            </div>
                         </div>
                     </div>
                     

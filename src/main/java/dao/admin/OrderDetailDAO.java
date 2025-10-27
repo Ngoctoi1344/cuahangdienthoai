@@ -40,7 +40,10 @@ public class OrderDetailDAO {
                             rs.getInt("MaDH"),
                             rs.getInt("MaSP"),
                             rs.getInt("SoLuong"),
-                            rs.getDouble("Gia") // Giả sử gia là double, nếu decimal thì dùng BigDecimal
+                            // Handle BigDecimal to Double conversion safely
+                            rs.getObject("Gia") instanceof java.math.BigDecimal ? 
+                                ((java.math.BigDecimal) rs.getObject("Gia")).doubleValue() : 
+                                rs.getDouble("Gia")
                         );
                         detail.setTenSanPham(rs.getString("TenSP"));
                         list.add(detail);

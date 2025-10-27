@@ -10,7 +10,6 @@ import javax.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/logout")
 public class LogoutServlet extends HttpServlet {
     
     @Override

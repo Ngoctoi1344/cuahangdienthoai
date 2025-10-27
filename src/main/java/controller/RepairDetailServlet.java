@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
-@WebServlet("/repair-detail")
 public class RepairDetailServlet extends HttpServlet {
     
     private RepairDAO repairDAO = new RepairDAO();

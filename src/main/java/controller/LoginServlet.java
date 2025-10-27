@@ -13,7 +13,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import java.io.IOException;
 
-@WebServlet("/login")
 public class LoginServlet extends HttpServlet {
     
     @Override
@@ -44,6 +43,11 @@ public class LoginServlet extends HttpServlet {
             LoginDAO loginDAO = new LoginDAO();
             Object[] userData = loginDAO.login(emailOrUsername, hashedPassword);
             
+            // Nếu không tìm thấy với password đã hash, thử với password gốc (cho admin)
+            if (userData == null) {
+                userData = loginDAO.login(emailOrUsername, password);
+            }
+            
             if (userData != null) {
                 // Đăng nhập thành công
                 HttpSession session = request.getSession();
@@ -52,6 +56,12 @@ public class LoginServlet extends HttpServlet {
                 session.setAttribute("userName", userData[4]); // HoTen
                 session.setAttribute("userEmail", userData[5]); // Email
                 session.setAttribute("userRole", userData[3]); // VaiTro
+                
+                System.out.println("LoginServlet - Login successful:");
+                System.out.println("  - userId (MaND): " + userId);
+                System.out.println("  - userName: " + userData[4]);
+                System.out.println("  - userEmail: " + userData[5]);
+                System.out.println("  - userRole: " + userData[3]);
                 
                 // Load giỏ hàng từ database cho user này (chỉ nếu chưa có giỏ hàng trong session)
                 List<controller.CartServlet.CartItem> existingCartItems = (List<controller.CartServlet.CartItem>) session.getAttribute("cartItems");

@@ -19,7 +19,6 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.List;
 
-@WebServlet("/order")
 public class OrderServlet extends HttpServlet {
     
     @Override
@@ -212,15 +211,17 @@ public class OrderServlet extends HttpServlet {
                 
                 // Insert order details
                 for (controller.CartServlet.CartItem item : cartItems) {
-                    OrderDetail orderDetail = new OrderDetail();
-                    orderDetail.setMaDH(orderId);
-                    orderDetail.setMaSP(Integer.parseInt(item.getMaSP()));
-                    orderDetail.setSoLuong(item.getQuantity());
+                    double gia = 0.0;
                     if (item.getGia() != null && !item.getGia().isEmpty()) {
-                        orderDetail.setGia(Double.parseDouble(item.getGia()));
-                    } else {
-                        orderDetail.setGia(0.0);
+                        gia = Double.parseDouble(item.getGia());
                     }
+                    
+                    OrderDetail orderDetail = new OrderDetail(
+                        orderId, 
+                        Integer.parseInt(item.getMaSP()), 
+                        item.getQuantity(), 
+                        gia
+                    );
                     orderDetail.setTenSanPham(item.getProductName());
                     
                     System.out.println("Inserting order detail: OrderID=" + orderId + ", ProductID=" + item.getMaSP() + ", Qty=" + item.getQuantity() + ", Price=" + item.getGia());

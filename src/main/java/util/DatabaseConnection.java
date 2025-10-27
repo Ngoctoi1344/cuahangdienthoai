@@ -37,18 +37,26 @@ public class DatabaseConnection {
         }
     }
     public static Connection getConnection() throws SQLException {
-        Connection conn = DriverManager.getConnection(url, username, password);
-        System.out.println("DB connected: " + conn.isValid(1)); // True nếu kết nối OK
-        
-        // Ensure UTF-8 encoding for the connection
         try {
-            conn.createStatement().execute("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
-            conn.createStatement().execute("SET CHARACTER SET utf8mb4");
+            Connection conn = DriverManager.getConnection(url, username, password);
+            System.out.println("DB connected: " + conn.isValid(1)); // True nếu kết nối OK
+            
+            // Ensure UTF-8 encoding for the connection
+            try {
+                conn.createStatement().execute("SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci");
+                conn.createStatement().execute("SET CHARACTER SET utf8mb4");
+            } catch (SQLException e) {
+                System.err.println("Warning: Could not set UTF-8 encoding: " + e.getMessage());
+            }
+            
+            return conn;
         } catch (SQLException e) {
-            System.err.println("Warning: Could not set UTF-8 encoding: " + e.getMessage());
+            System.err.println("Database connection failed!");
+            System.err.println("URL: " + url);
+            System.err.println("Username: " + username);
+            System.err.println("Error: " + e.getMessage());
+            throw e;
         }
-        
-        return conn;
     }
     
     public static void close(Connection conn, java.sql.Statement stmt, java.sql.ResultSet rs) {

@@ -14,7 +14,6 @@ import dao.RepairDAO;
 import model.ExchangeRequest;
 import model.RepairRequest;
 
-@WebServlet("/my-orders")
 public class MyOrdersServlet extends HttpServlet {
     private ExchangeDAO exchangeDAO = new ExchangeDAO();
     private RepairDAO repairDAO = new RepairDAO();

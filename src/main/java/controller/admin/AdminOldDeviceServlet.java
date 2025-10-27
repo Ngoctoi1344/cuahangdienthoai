@@ -11,7 +11,6 @@ import java.io.*;
 import java.math.BigDecimal;
 import java.sql.Timestamp;
 
-@WebServlet(name = "AdminOldDeviceServlet", urlPatterns = {"/AdminOldDeviceServlet"})
 @MultipartConfig(
     fileSizeThreshold = 1024 * 1024 * 1, // 1 MB
     maxFileSize = 1024 * 1024 * 10,      // 10 MB
@@ -22,6 +21,10 @@ public class AdminOldDeviceServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+        req.setCharacterEncoding("UTF-8");
+        resp.setCharacterEncoding("UTF-8");
+        resp.setContentType("text/html; charset=UTF-8");
+        
         String action = req.getParameter("action");
         if (action == null) action = "list";
 
@@ -91,6 +94,8 @@ public class AdminOldDeviceServlet extends HttpServlet {
             o.setGiaThoaThuan(new BigDecimal(req.getParameter("giaThoaThuan")));
         } catch (Exception e) { o.setGiaThoaThuan(null); }
         o.setTrangThai(req.getParameter("trangThai"));
+        // Các trường mới
+        // Hình ảnh sẽ được xử lý riêng trong handleFileUpload
         o.setMoTaChiTiet(req.getParameter("moTaChiTiet"));
         o.setSanPhamLienQuan(req.getParameter("sanPhamLienQuan"));
         o.setDiaChi(req.getParameter("diaChi"));

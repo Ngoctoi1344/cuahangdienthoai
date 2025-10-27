@@ -1,39 +1,20 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="model.Order, model.UserProfile, java.util.List, java.text.NumberFormat, java.util.Locale" %>
+<%@ page import="java.util.List" %>
+<%@ page import="model.Order" %>
+<%@ page import="model.UserProfile" %>
+<%@ page import="java.text.SimpleDateFormat" %>
 
 <%
-    request.setCharacterEncoding("UTF-8");
-    response.setCharacterEncoding("UTF-8");
-    response.setContentType("text/html; charset=UTF-8");
+    // Lấy dữ liệu từ servlet
+    List<Order> orders = (List<Order>) request.getAttribute("orders");
+    UserProfile userProfile = (UserProfile) request.getAttribute("userProfile");
     
-    // Lấy thông tin user từ session
+    // Session variables
     String userName = (String) session.getAttribute("userName");
-    Integer userId = (Integer) session.getAttribute("userId");
     String userRole = (String) session.getAttribute("userRole");
     
-    // Lấy thông tin user từ request attribute (được set bởi OrdersServlet)
-    UserProfile userProfile = (UserProfile) request.getAttribute("userProfile");
-    List<Order> orders = (List<Order>) request.getAttribute("orders");
-    
-    // Debug: Hiển thị thông tin user
-    System.out.println("orders.jsp - userProfile: " + (userProfile != null ? userProfile.toString() : "null"));
-    if (userProfile != null) {
-        System.out.println("orders.jsp - HoTen: " + userProfile.getHoTen());
-        System.out.println("orders.jsp - Email: " + userProfile.getEmail());
-        System.out.println("orders.jsp - SoDT: " + userProfile.getSoDT());
-        System.out.println("orders.jsp - MaND: " + userProfile.getMaND());
-    }
-    
-    // Fallback nếu không có dữ liệu
-    if (orders == null) {
-        orders = new java.util.ArrayList<Order>();
-    }
-    
-    NumberFormat formatter = NumberFormat.getInstance(new Locale("vi", "VN"));
-    
-    // Lấy thông báo
-    String success = (String) request.getAttribute("success");
-    String error = (String) request.getAttribute("error");
+    // Format date
+    SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy HH:mm");
 %>
 
 <!DOCTYPE html>
@@ -45,34 +26,30 @@
     <link rel="stylesheet" href="${pageContext.request.contextPath}/resources/css/index.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* Orders Page Styles */
-        .orders-page {
-            min-height: 100vh;
-            background: #f8f9fa;
-            padding: 20px 0;
+        .orders-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
         }
         
         .page-header {
             text-align: center;
             margin-bottom: 40px;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
         }
         
-        .page-title {
-            font-size: 32px;
-            font-weight: bold;
-            color: #2c3e50;
+        .page-header h1 {
+            font-size: 2.5rem;
             margin-bottom: 10px;
+            font-weight: bold;
         }
         
-        .page-subtitle {
-            font-size: 16px;
-            color: #7f8c8d;
-        }
-        
-        .orders-container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 0 20px;
+        .page-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
         }
         
         .orders-list {
@@ -81,195 +58,207 @@
         }
         
         .order-card {
-            background: white;
-            border-radius: 12px;
-            padding: 24px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-            transition: transform 0.3s, box-shadow 0.3s;
-            cursor: pointer;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            padding: 25px;
+            border-left: 4px solid #007bff;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
         }
         
         .order-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
         }
         
         .order-header {
             display: flex;
             justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 16px;
+            align-items: center;
+            margin-bottom: 15px;
         }
         
-        .order-info h3 {
-            font-size: 20px;
+        .order-id {
+            font-size: 18px;
             font-weight: bold;
-            color: #2c3e50;
-            margin: 0 0 8px 0;
-        }
-        
-        .order-date {
-            color: #7f8c8d;
-            font-size: 14px;
-        }
-        
-        .order-date i {
-            margin-right: 6px;
+            color: #007bff;
         }
         
         .order-status {
-            padding: 6px 12px;
+            padding: 5px 12px;
             border-radius: 20px;
             font-size: 12px;
             font-weight: bold;
             text-transform: uppercase;
         }
         
-        .status-dang-xu-ly {
+        .status-ChoXacNhan {
             background: #fff3cd;
             color: #856404;
         }
         
-        .status-da-xac-nhan {
+        .status-DaThanhToan {
             background: #d1ecf1;
             color: #0c5460;
         }
         
-        .status-dang-giao {
+        .status-DangGiao {
             background: #d4edda;
             color: #155724;
         }
         
-        .status-da-giao {
-            background: #cce5ff;
-            color: #004085;
+        .status-HoanTat {
+            background: #d1ecf1;
+            color: #0c5460;
         }
         
-        .status-da-huy {
+        .status-Huy {
             background: #f8d7da;
             color: #721c24;
         }
         
-        .order-details {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
+        .order-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
         }
         
-        .order-items {
+        .info-item {
             display: flex;
-            align-items: center;
-            color: #7f8c8d;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .info-value {
             font-size: 14px;
-        }
-        
-        .order-items i {
-            margin-right: 8px;
-            color: #3498db;
-        }
-        
-        .order-total {
-            display: flex;
-            align-items: center;
-            font-size: 18px;
-            font-weight: bold;
-            color: #e74c3c;
-        }
-        
-        .order-total i {
-            margin-right: 8px;
+            color: #333;
+            font-weight: 500;
         }
         
         .order-actions {
-            text-align: right;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
         }
         
-        .btn-view-details {
-            background: #3498db;
+        .btn-detail {
+            background: #007bff;
             color: white;
+            padding: 8px 16px;
             border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            font-size: 14px;
-            font-weight: 500;
+            border-radius: 5px;
             cursor: pointer;
-            transition: background 0.3s;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.2s ease;
         }
         
-        .btn-view-details:hover {
-            background: #2980b9;
+        .btn-detail:hover {
+            background: #0056b3;
         }
         
-        .empty-orders {
+        .no-orders {
             text-align: center;
-            padding: 60px 20px;
+            padding: 80px 20px;
             background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
         
-        .empty-orders i {
-            font-size: 64px;
-            color: #bdc3c7;
-            margin-bottom: 20px;
-        }
-        
-        .empty-orders h3 {
-            font-size: 24px;
-            color: #2c3e50;
-            margin-bottom: 10px;
-        }
-        
-        .empty-orders p {
-            color: #7f8c8d;
-            font-size: 16px;
+        .no-orders i {
+            font-size: 80px;
+            color: #ddd;
             margin-bottom: 30px;
         }
         
-        .btn-shop-now {
-            background: #e74c3c;
+        .no-orders h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+            font-weight: bold;
+        }
+        
+        .no-orders p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #666;
+        }
+        
+        .btn-shop {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
             color: white;
+            padding: 15px 30px;
             border: none;
-            padding: 12px 24px;
-            border-radius: 6px;
-            font-size: 16px;
-            font-weight: 500;
+            border-radius: 25px;
             cursor: pointer;
-            transition: background 0.3s;
             text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
             display: inline-block;
         }
         
-        .btn-shop-now:hover {
-            background: #c0392b;
+        .btn-shop:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
         }
         
-        /* Responsive */
         @media (max-width: 768px) {
+            .orders-container {
+                margin: 10px;
+                padding: 15px;
+            }
+            
+            .order-info {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
             .order-header {
                 flex-direction: column;
                 align-items: flex-start;
                 gap: 10px;
             }
             
-            .order-details {
-                flex-direction: column;
-                gap: 10px;
-                align-items: flex-start;
-            }
-            
             .order-actions {
-                text-align: left;
-            }
-            
-            .page-title {
-                font-size: 24px;
+                justify-content: center;
             }
         }
+        
+        .user-menu { position: relative; }
+        .user-dropdown { 
+            position: absolute !important; 
+            top: 100% !important; 
+            right: 0 !important; 
+            background: white !important; 
+            border: 1px solid #ddd !important; 
+            border-radius: 5px !important; 
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important; 
+            z-index: 1000 !important; 
+            min-width: 200px !important; 
+            display: none !important; 
+        }
+        .user-dropdown.show { display: block !important; }
+        .user-dropdown a { 
+            display: block !important; 
+            padding: 10px 15px !important; 
+            color: #333 !important; 
+            text-decoration: none !important; 
+            border-bottom: 1px solid #f0f0f0 !important; 
+        }
+        .user-dropdown a:hover { background: #f8f9fa !important; }
+        .user-dropdown a:last-child { border-bottom: none !important; }
+        .user-dropdown hr { margin: 5px 0 !important; border: none !important; border-top: 1px solid #eee !important; }
+        .logout-link { color: #dc3545 !important; }
     </style>
 </head>
 <body>
@@ -280,24 +269,24 @@
                 <!-- Logo -->
                 <div class="logo">
                     <a href="${pageContext.request.contextPath}/views/index.jsp">
-                        <img src="${pageContext.request.contextPath}/image/ca6a32d5a48f3e706cefc42bf7073f0751fc03f2.jpg" alt="KT Store" style="height: 70px;">
+                        <img src="${pageContext.request.contextPath}/image/ca6a32d5a48f3e706cefc42bf7073f0751fc03f2.jpg" alt="KT Store" style="height: 55px;">
                     </a>
                 </div>
 
                 <!-- Search Box -->
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <form action="search.jsp" method="get">
+                    <form action="${pageContext.request.contextPath}/views/search.jsp" method="get">
                         <input type="text" name="q" placeholder="Tìm Kiếm Sản phẩm" id="searchInput">
                     </form>
                 </div>
 
                 <!-- Header Actions -->
                 <div class="header-actions">
-                    <a href="${pageContext.request.contextPath}/views/cart.jsp" class="icon-btn" title="Giỏ hàng">
+                    <a href="${pageContext.request.contextPath}/cart" class="icon-btn" title="Giỏ hàng">
                         <i class="fas fa-shopping-cart"></i>
                     </a>
-                    <a href="wishlist.jsp" class="icon-btn" title="Yêu thích">
+                    <a href="${pageContext.request.contextPath}/views/wishlist.jsp" class="icon-btn" title="Yêu thích">
                         <i class="far fa-heart"></i>
                     </a>
                     
@@ -311,19 +300,19 @@
                             </button>
                             <div class="user-dropdown" id="userDropdown">
                                 <a href="${pageContext.request.contextPath}/profile"><i class="far fa-user"></i> Trang cá nhân</a>
-                                <a href="${pageContext.request.contextPath}/views/orders.jsp"><i class="fas fa-box"></i> Đơn hàng</a>
-                                <a href="${pageContext.request.contextPath}/myorders"><i class="fas fa-exchange-alt"></i> Thu mua-Sửa chữa</a>
+                                <a href="${pageContext.request.contextPath}/orders"><i class="fas fa-box"></i> Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/user-services"><i class="fas fa-tools"></i> Thu mua - Sửa chữa</a>
                                 <% if ("Admin".equals(userRole)) { %>
                                 <a href="${pageContext.request.contextPath}/admin/index.jsp"><i class="fas fa-cog"></i> Quản trị</a>
                                 <% } %>
                                 <hr>
-                                <a href="${pageContext.request.contextPath}/views/logout.jsp" class="logout-link"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
+                                <a href="${pageContext.request.contextPath}/logout" class="logout-link"><i class="fas fa-sign-out-alt"></i> Đăng xuất</a>
                             </div>
                         </div>
                     <% } else { %>
-                        <a href="login.jsp" class="btn-login">ĐĂNG NHẬP</a>
+                        <a href="${pageContext.request.contextPath}/views/login.jsp" class="btn-login">ĐĂNG NHẬP</a>
                         <span class="separator">|</span>
-                        <a href="register.jsp" class="btn-register">ĐĂNG KÝ</a>
+                        <a href="${pageContext.request.contextPath}/views/register.jsp" class="btn-register">ĐĂNG KÝ</a>
                     <% } %>
                 </div>
             </div>
@@ -379,63 +368,65 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="orders-page">
-        <div class="container">
+    <main class="main-content">
+        <div class="orders-container">
             <div class="page-header">
-                <h1 class="page-title">Đơn hàng của tôi</h1>
-                <p class="page-subtitle">Quản lý và theo dõi các đơn hàng của bạn</p>
+                <h1><i class="fas fa-box"></i> Đơn hàng của tôi</h1>
+                <p>Quản lý và theo dõi tất cả đơn hàng của bạn</p>
             </div>
-
-            <div class="orders-container">
-                <% if (orders != null && !orders.isEmpty()) { %>
-                    <div class="orders-list">
-                        <% for (Order order : orders) { %>
-                            <div class="order-card" onclick="viewOrderDetails(<%= order.getMaDH() %>)">
-                                <div class="order-header">
-                                    <div class="order-info">
-                                        <h3>Đơn hàng #<%= order.getMaDH() %></h3>
-                                        <span class="order-date">
-                                            <i class="fas fa-calendar"></i>
-                                            <%= order.getNgayDat() %>
-                                        </span>
-                                    </div>
-                                    <div class="order-status status-<%= order.getTrangThai().toLowerCase().replace(" ", "-") %>">
-                                        <%= order.getTrangThai() %>
-                                    </div>
-                                </div>
-                                
-                                <div class="order-details">
-                                    <div class="order-items">
-                                        <i class="fas fa-shopping-cart"></i>
-                                        <%= order.getSoLuongSanPham() %> sản phẩm
-                                    </div>
-                                    <div class="order-total">
-                                        <i class="fas fa-money-bill-wave"></i>
-                                        <%= formatter.format(order.getTongTien()) %> ₫
-                                    </div>
-                                </div>
-                                
-                                <div class="order-actions">
-                                    <button class="btn-view-details">
-                                        <i class="fas fa-eye"></i>
-                                        Xem chi tiết
-                                    </button>
+            
+            <% if (orders != null && !orders.isEmpty()) { %>
+                <div class="orders-list">
+                    <% for (Order order : orders) { %>
+                        <div class="order-card">
+                            <div class="order-header">
+                                <div class="order-id">#<%= order.getMaDH() %></div>
+                                <div class="order-status status-<%= order.getTrangThai() %>">
+                                    <%= order.getTrangThai() %>
                                 </div>
                             </div>
-                        <% } %>
-                    </div>
-                <% } else { %>
-                    <div class="empty-orders">
-                        <i class="fas fa-shopping-bag"></i>
-                        <h3>Chưa có đơn hàng nào</h3>
-                        <p>Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm ngay!</p>
-                        <a href="${pageContext.request.contextPath}/views/index.jsp" class="btn-shop-now">
-                            <i class="fas fa-shopping-cart"></i>
-                            Mua sắm ngay
-                        </a>
-                    </div>
-                <% } %>
-            </div>
+                            
+                            <div class="order-info">
+                                <div class="info-item">
+                                    <div class="info-label">Ngày đặt</div>
+                                    <div class="info-value">
+                                        <%= order.getNgayDat() != null ? dateFormat.format(order.getNgayDat()) : "N/A" %>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-label">Tổng tiền</div>
+                                    <div class="info-value">
+                                        <%= order.getTongTien() != null ? String.format("%,.0f ₫", order.getTongTien()) : "N/A" %>
+                                    </div>
+                                </div>
+                                
+                                <div class="info-item">
+                                    <div class="info-label">Số sản phẩm</div>
+                                    <div class="info-value">
+                                        <%= order.getSoLuongSanPham() > 0 ? order.getSoLuongSanPham() + " sản phẩm" : "N/A" %>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="order-actions">
+                                <a href="/kt-store-web/order-details?maDH=<%= order.getMaDH() %>" class="btn-detail">
+                                    <i class="fas fa-eye"></i> Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    <% } %>
+                </div>
+            <% } else { %>
+                <div class="no-orders">
+                    <i class="fas fa-box-open"></i>
+                    <h3>Chưa có đơn hàng nào</h3>
+                    <p>Bạn chưa có đơn hàng nào. Hãy bắt đầu mua sắm ngay!</p>
+                    <a href="${pageContext.request.contextPath}/views/index.jsp" class="btn-shop">
+                        <i class="fas fa-shopping-cart"></i> Mua sắm ngay
+                    </a>
+                </div>
+            <% } %>
         </div>
     </main>
 
@@ -481,27 +472,22 @@
     </footer>
 
     <script src="${pageContext.request.contextPath}/resources/js/script-new.js"></script>
-    
     <script>
+        // User menu toggle
         function toggleUserDropdown() {
             const dropdown = document.getElementById('userDropdown');
             dropdown.classList.toggle('show');
         }
-
-        function viewOrderDetails(orderId) {
-            // Chuyển đến trang chi tiết đơn hàng
-            window.location.href = '${pageContext.request.contextPath}/order-details?orderId=' + orderId;
-        }
-
-        // Đóng dropdown khi click bên ngoài
-        window.onclick = function(event) {
-            if (!event.target.matches('.user-btn') && !event.target.closest('.user-menu')) {
-                const dropdown = document.getElementById('userDropdown');
-                if (dropdown.classList.contains('show')) {
-                    dropdown.classList.remove('show');
-                }
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            const dropdown = document.getElementById('userDropdown');
+            const userBtn = document.querySelector('.user-btn');
+            
+            if (!userBtn.contains(event.target)) {
+                dropdown.classList.remove('show');
             }
-        }
+        });
     </script>
 </body>
 </html>

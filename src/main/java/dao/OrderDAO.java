@@ -18,33 +18,49 @@ public class OrderDAO {
         List<Order> orders = new ArrayList<>();
         String sql = "SELECT dh.*, COUNT(ctdh.MaSP) as SoLuongSanPham " +
                      "FROM donhang dh " +
-                     "LEFT JOIN chitietdonhang ctdh ON dh.MaDH = ctdh.MaDH " +
+                     "LEFT JOIN chitietdh ctdh ON dh.MaDH = ctdh.MaDH " +
                      "WHERE dh.MaND = ? " +
                      "GROUP BY dh.MaDH " +
                      "ORDER BY dh.NgayDat DESC";
         
+        System.out.println("OrderDAO.getOrdersByUserId - SQL: " + sql);
+        System.out.println("OrderDAO.getOrdersByUserId - userId: " + userId);
+        
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
+            System.out.println("OrderDAO.getOrdersByUserId - Setting userId parameter: " + userId);
             pstmt.setInt(1, userId);
             
+            System.out.println("OrderDAO.getOrdersByUserId - Executing query with userId: " + userId);
             try (ResultSet rs = pstmt.executeQuery()) {
+                System.out.println("OrderDAO.getOrdersByUserId - Query executed successfully");
+                int count = 0;
                 while (rs.next()) {
+                    count++;
                     Order order = new Order();
                     order.setMaDH(rs.getInt("MaDH"));
                     order.setMaND(rs.getInt("MaND"));
                     order.setNgayDat(rs.getDate("NgayDat"));
                     order.setTrangThai(rs.getString("TrangThai"));
                     order.setTongTien(rs.getBigDecimal("TongTien"));
-                    order.setDiaChiGiaoHang(rs.getString("DiaChiGiaoHang"));
-                    order.setSoDienThoai(rs.getString("SoDienThoai"));
-                    order.setGhiChu(rs.getString("GhiChu"));
                     order.setSoLuongSanPham(rs.getInt("SoLuongSanPham"));
                     
+                    // Set default values for fields not in donhang table
+                    order.setDiaChiGiaoHang("N/A");
+                    order.setSoDienThoai("N/A");
+                    order.setGhiChu("N/A");
+                    
+                    System.out.println("OrderDAO.getOrdersByUserId - Found order: MaDH=" + order.getMaDH() + ", MaND=" + order.getMaND() + ", TrangThai=" + order.getTrangThai());
                     orders.add(order);
+                }
+                System.out.println("OrderDAO.getOrdersByUserId - Total orders found: " + count);
+                if (count == 0) {
+                    System.out.println("OrderDAO.getOrdersByUserId - WARNING: No orders found for userId: " + userId);
                 }
             }
         } catch (SQLException e) {
+            System.out.println("OrderDAO.getOrdersByUserId - SQL Exception: " + e.getMessage());
             e.printStackTrace();
         }
         
@@ -58,14 +74,18 @@ public class OrderDAO {
         Order order = null;
         String sql = "SELECT dh.*, COUNT(ctdh.MaSP) as SoLuongSanPham " +
                      "FROM donhang dh " +
-                     "LEFT JOIN chitietdonhang ctdh ON dh.MaDH = ctdh.MaDH " +
+                     "LEFT JOIN chitietdh ctdh ON dh.MaDH = ctdh.MaDH " +
                      "WHERE dh.MaDH = ? " +
                      "GROUP BY dh.MaDH";
+        
+        System.out.println("OrderDAO.getOrderById - SQL: " + sql);
+        System.out.println("OrderDAO.getOrderById - orderId: " + orderId);
         
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setInt(1, orderId);
+            System.out.println("OrderDAO.getOrderById - Executing query for orderId: " + orderId);
             
             try (ResultSet rs = pstmt.executeQuery()) {
                 if (rs.next()) {
@@ -75,13 +95,17 @@ public class OrderDAO {
                     order.setNgayDat(rs.getDate("NgayDat"));
                     order.setTrangThai(rs.getString("TrangThai"));
                     order.setTongTien(rs.getBigDecimal("TongTien"));
-                    order.setDiaChiGiaoHang(rs.getString("DiaChiGiaoHang"));
-                    order.setSoDienThoai(rs.getString("SoDienThoai"));
-                    order.setGhiChu(rs.getString("GhiChu"));
                     order.setSoLuongSanPham(rs.getInt("SoLuongSanPham"));
+                    
+                    // Set default values for fields not in donhang table
+                    order.setDiaChiGiaoHang("N/A");
+                    order.setSoDienThoai("N/A");
+                    order.setGhiChu("N/A");
                 }
             }
+            System.out.println("OrderDAO.getOrderById - Order found: " + (order != null));
         } catch (SQLException e) {
+            System.out.println("OrderDAO.getOrderById - SQL Exception: " + e.getMessage());
             e.printStackTrace();
         }
         
@@ -94,7 +118,7 @@ public class OrderDAO {
     public List<OrderItem> getOrderItemsByOrderId(int orderId) {
         List<OrderItem> orderItems = new ArrayList<>();
         String sql = "SELECT ctdh.*, sp.TenSP, sp.HinhAnh " +
-                     "FROM chitietdonhang ctdh " +
+                     "FROM chitietdh ctdh " +
                      "JOIN sanpham sp ON ctdh.MaSP = sp.MaSP " +
                      "WHERE ctdh.MaDH = ?";
         
@@ -111,8 +135,10 @@ public class OrderDAO {
                     orderItem.setMaSP(rs.getInt("MaSP"));
                     orderItem.setSoLuong(rs.getInt("SoLuong"));
                     orderItem.setGia(rs.getBigDecimal("Gia"));
-                    orderItem.setMauSac(rs.getString("MauSac"));
-                    orderItem.setDungLuong(rs.getString("DungLuong"));
+                    
+                    // Set default values for fields not in chitietdh table
+                    orderItem.setMauSac("N/A");
+                    orderItem.setDungLuong("N/A");
                     
                     // Tạo thông tin sản phẩm
                     Product product = new Product();

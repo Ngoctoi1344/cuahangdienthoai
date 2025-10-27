@@ -12,7 +12,6 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.sql.*;
 
-@WebServlet("/register")
 public class RegisterServlet extends HttpServlet {
     
     @Override

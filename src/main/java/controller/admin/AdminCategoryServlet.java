@@ -10,12 +10,16 @@ import javax.servlet.http.HttpServletResponse;
 import model.admin.Category;
 import service.admin.CategoryService;
 
-@WebServlet(name = "AdminCategoryServlet", urlPatterns = "/admin/category/*")
 public class AdminCategoryServlet extends HttpServlet {
     private CategoryService categoryService = new CategoryService();
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        
         String action = request.getPathInfo();
         if (action == null) action = "/list";
 
@@ -43,6 +47,10 @@ public class AdminCategoryServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        
         String action = request.getPathInfo();
         if (action == null) action = "/list";
 

@@ -90,7 +90,7 @@
                             </button>
                             <div class="dropdown-menu">
                                 <a href="${pageContext.request.contextPath}/profile">Trang cá nhân</a>
-                                <a href="${pageContext.request.contextPath}/views/order-success.jsp">Đơn hàng</a>
+                                <a href="${pageContext.request.contextPath}/orders"><i class="fas fa-box"></i> Đơn hàng</a>
                                 <a href="${pageContext.request.contextPath}/user-services">Thu mua - Sửa chữa</a>
                                 <a href="logout.jsp">Đăng xuất</a>
                             </div>

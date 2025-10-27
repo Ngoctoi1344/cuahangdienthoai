@@ -15,7 +15,6 @@ import model.admin.OrderDetail;
 import service.admin.OrderService;
 import dao.admin.UserDAO; // Thêm import
 
-@WebServlet(name = "AdminOrderServlet", urlPatterns = "/admin/order/*")
 public class AdminOrderServlet extends HttpServlet {
     private OrderService orderService = new OrderService();
     private UserDAO userDAO = new UserDAO(); // Thêm instance
@@ -23,6 +22,10 @@ public class AdminOrderServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        
         String action = request.getPathInfo();
         if (action == null) action = "/list";
 
@@ -60,6 +63,10 @@ public class AdminOrderServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        request.setCharacterEncoding("UTF-8");
+        response.setCharacterEncoding("UTF-8");
+        response.setContentType("text/html; charset=UTF-8");
+        
         String action = request.getPathInfo();
         if (action == null) action = "/list";
 
@@ -335,6 +342,7 @@ public class AdminOrderServlet extends HttpServlet {
 
             int maDH = Integer.parseInt(maDHParam);
             boolean success = orderService.updateOrderStatus(maDH, "Huy");
+            
             if (success) {
                 response.sendRedirect(request.getContextPath() + "/admin/order/list?success=cancelled");
             } else {
